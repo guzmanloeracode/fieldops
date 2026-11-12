@@ -1,0 +1,132 @@
+{
+  "ai-review": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "api-keys": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "api-reference": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "approvals": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "assistant": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "audit-log": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "bahasa-indonesia": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "board-collapsed": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "customers": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "dashboard": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "invoice": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "job-detail": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "jobs": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "landing": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "maintenance-plans": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "members": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "notifications": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "portal-billing": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "portal": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "quote": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "schedule": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "service-report": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "sla-policies": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  },
+  "technician-job": {
+    "width": 1170,
+    "height": 1992,
+    "widths": [390, 585]
+  },
+  "technician-my-day": {
+    "width": 1170,
+    "height": 1992,
+    "widths": [390, 585]
+  },
+  "webhooks": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [960, 1440]
+  }
+}
