@@ -53,6 +53,36 @@ logs (`apiKeyId`). Limits are per minute: `API_KEY_RATE_LIMIT` (default 300) and
 `/etc/fieldops/fieldops.env`, 0 turns one off; restart `web` after a change. Old windows are deleted by the
 worker's daily clean-up with the other rate-limit rows.
 
+## FieldOps Site: messages, page views and the operator page
+
+The site (getfieldops.tinggalpake.com) is static; its form and page-view beacon reach FieldOps Web through the
+site container's nginx (ADR 025). Messages and page views are kept in `site_inquiry` and `site_pageview_daily`,
+outside the demo reset.
+
+- **Operator page:** `https://fieldops.tinggalpake.com/operator`, user `operator`, password `OPERATOR_PASSWORD`
+  from `/etc/fieldops/fieldops.env` (at least 12 characters; without it the page answers 404). To rotate it, edit
+  the file and restart `web`. Read the password on the server with
+  `grep OPERATOR_PASSWORD /etc/fieldops/fieldops.env`; never paste it into tickets or chat.
+- **Email notices:** set `OPERATOR_EMAIL` (and optionally `OPERATOR_LOCALE=id`) and an email transport
+  (`RESEND_API_KEY` with a verified sending domain, or `SMTP_URL`), then restart `worker`. Notices go out within a
+  minute for messages of the last 7 days; replying answers the visitor (Reply-To).
+- **Limits:** `SITE_INQUIRY_HOURLY_LIMIT` (5), `SITE_INQUIRY_DAILY_LIMIT` (20) and `SITE_HIT_HOURLY_LIMIT` (120) per
+  visitor in the web env; 0 turns one off.
+- **Export messages:**
+
+```bash
+$C exec postgres psql -U fieldops fieldops -c "\copy (select created_at, kind, name, email, company, team_size, topic, locale, status, message from site_inquiry order by created_at) to stdout with csv header" > site-inquiries.csv
+```
+
+- **Delete one person's messages** (a removal request); logs never hold the
+  message or the address.
+
+```bash
+$C exec postgres psql -U fieldops fieldops -c "delete from site_inquiry where email = 'someone@example.com'"
+```
+
+- **Retention:** the worker's nightly maintenance deletes messages after 12 months and page views after 13.
+
 ## Backups and restore
 
 Planned: nightly `pg_dump` to Cloudflare R2, kept 14 days, restore tested every quarter. Blocked until R2 is
