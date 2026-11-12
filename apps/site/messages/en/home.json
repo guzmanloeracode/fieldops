@@ -2,5 +2,265 @@
   "meta": {
     "title": "FieldOps — Field service software for small teams",
     "description": "Schedule jobs, dispatch technicians, track SLAs and get paid in one place. Open source, self-hostable, in English and Bahasa Indonesia."
+  },
+  "hero": {
+    "badge": "Version {version}",
+    "badgeLink": "See what's new",
+    "title": "Field service software that keeps every job on track",
+    "lead": "Schedule and dispatch jobs, give technicians what they need on their phone, keep response times inside your SLAs and get invoices paid, in one open-source app.",
+    "github": "View on GitHub",
+    "points": {
+      "mit": "Open source, MIT license",
+      "compose": "Self-host with Docker Compose",
+      "languages": "English and Bahasa Indonesia"
+    },
+    "demoHint": "The live demo signs you in with sample accounts in one click. No sign-up, fictional data."
+  },
+  "board": {
+    "summary": "Animated example of the FieldOps dispatch board: four technicians' lanes for today and a queue of unscheduled jobs. An urgent job is dragged onto a lane, FieldOps flags the overlap, the job moves to a free technician, and another job's status advances from en route to completed.",
+    "title": "Dispatch board",
+    "views": {
+      "day": "Day",
+      "week": "Week",
+      "map": "Map"
+    },
+    "today": "Today",
+    "live": "Live",
+    "now": "Now",
+    "queue": "Unscheduled",
+    "noConflicts": "No conflicts",
+    "conflict": "1 conflict",
+    "overlap": "Overlaps JOB-000137",
+    "sla": "Response SLA",
+    "dueIn": "Due in",
+    "minutes": "min",
+    "assigned": "Assigned to Luis Moreno",
+    "onTrack": "On track",
+    "status": {
+      "scheduled": "Scheduled",
+      "enRoute": "En route",
+      "inProgress": "In progress",
+      "completed": "Completed"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "normal": "Normal"
+    },
+    "lanes": {
+      "l1": {
+        "name": "Tom Reyes",
+        "initials": "TR",
+        "skills": "AC · electrical"
+      },
+      "l2": {
+        "name": "Rina Patel",
+        "initials": "RP",
+        "skills": "AC · refrigerant"
+      },
+      "l3": {
+        "name": "Luis Moreno",
+        "initials": "LM",
+        "skills": "AC · install"
+      },
+      "l4": {
+        "name": "Grace Kim",
+        "initials": "GK",
+        "skills": "Cleaning"
+      }
+    },
+    "jobs": {
+      "j1": {
+        "title": "AC tune-up",
+        "customer": "Harbor Dental"
+      },
+      "j2": {
+        "title": "Replace condenser fan motor",
+        "customer": "Maple Court Apartments"
+      },
+      "j3": {
+        "title": "Thermostat upgrade",
+        "customer": "Lena Ortiz"
+      },
+      "j4": {
+        "title": "Refrigerant recharge",
+        "customer": "Riverside Bakery"
+      },
+      "j5": {
+        "title": "Filter replacement",
+        "customer": "Northgate Office Park"
+      },
+      "j6": {
+        "title": "Duct cleaning",
+        "customer": "Sam Whitaker"
+      },
+      "j7": {
+        "title": "Ductless mini-split install",
+        "customer": "Oakwood Library"
+      },
+      "j8": {
+        "title": "Deep cleaning",
+        "customer": "Pine Street Laundromat"
+      },
+      "j9": {
+        "title": "Office cleaning",
+        "customer": "Northgate Office Park"
+      },
+      "j10": {
+        "title": "Seasonal maintenance",
+        "customer": "Bluebird Cafe"
+      },
+      "q1": {
+        "title": "No cooling in server room",
+        "customer": "Crestline Accounting"
+      },
+      "q2": {
+        "title": "Musty smell from vents",
+        "customer": "Ada Brennan"
+      },
+      "q3": {
+        "title": "Filter replacement",
+        "customer": "Willow Creek HOA"
+      }
+    }
+  },
+  "lifecycle": {
+    "eyebrow": "One system, start to finish",
+    "title": "From the first request to the last payment",
+    "lead": "Every job follows the same path in FieldOps, and the office, technicians and customers all see where it stands.",
+    "step": "Step {n} of {total}",
+    "steps": {
+      "request": {
+        "title": "Request",
+        "body": "Customers ask for service in their portal, or you take the call. AI can draft the job, with service type, estimate and checklist, for a person to review.",
+        "alt": "Customer portal listing open and past service requests"
+      },
+      "schedule": {
+        "title": "Schedule",
+        "body": "Drag the job onto a technician's lane. FieldOps flags overlaps, time off and working hours before you commit, and every screen updates live.",
+        "alt": "Dispatch board with technician lanes and an unscheduled queue"
+      },
+      "onsite": {
+        "title": "On site",
+        "body": "Technicians see their day on their phone, open directions and tap En route, Start and Complete. Each step records the time.",
+        "alt": "A technician's My day page on a phone"
+      },
+      "complete": {
+        "title": "Complete",
+        "body": "Checklists, photos, notes, parts and the customer's signature are captured on the job, and a service report is drafted from them.",
+        "alt": "Job checklist on a phone with required items marked"
+      },
+      "invoice": {
+        "title": "Invoice",
+        "body": "Turn finished work into an invoice with your catalog prices, taxes and a branded PDF.",
+        "alt": "Invoice with line items, taxes, payments and balance due"
+      },
+      "paid": {
+        "title": "Get paid",
+        "body": "Customers pay online from their portal or a payment link, and reminders go out until the invoice is paid.",
+        "alt": "Customer portal invoice with a Pay now button"
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "Features",
+    "title": "Everything a service team runs on",
+    "lead": "The office plans the day, technicians work from their phones, and nobody chases paper.",
+    "cards": {
+      "dispatch": {
+        "title": "Scheduling and dispatch",
+        "body": "A live board with technician lanes, conflict checks, working hours and a map view."
+      },
+      "mobile": {
+        "title": "Technician workspace",
+        "body": "My day, directions, checklists, photos, signatures and time tracking in the phone's browser."
+      },
+      "ai": {
+        "title": "AI that helps, people decide",
+        "body": "Drafts jobs from requests, answers questions about your operation and writes service reports."
+      },
+      "payments": {
+        "title": "Quotes, invoices and payments",
+        "body": "Quotes approved online, invoices from finished work, reminders and card payments."
+      }
+    },
+    "more": "Also included",
+    "extras": {
+      "sla": "Response and resolution SLAs with at-risk alerts",
+      "portal": "A customer portal for requests, quotes and invoices",
+      "plans": "Maintenance plans that schedule themselves",
+      "audit": "An audit log of every change",
+      "api": "REST API, signed webhooks and an MCP server",
+      "languages": "English and Bahasa Indonesia"
+    },
+    "all": "Explore all features"
+  },
+  "proof": {
+    "eyebrow": "Built in the open",
+    "title": "Shipped in public, checked before every deploy",
+    "lead": "These numbers are counted from the public repository each time this site is built.",
+    "releases": "releases shipped",
+    "adrs": "architecture decisions recorded",
+    "e2e": "end-to-end tests run before every deploy",
+    "languages": "languages, English and Bahasa Indonesia",
+    "source": "Counted from CHANGELOG.md, docs/adr and the Playwright suite."
+  },
+  "useCases": {
+    "eyebrow": "Use cases",
+    "title": "Made for the trades that keep buildings running",
+    "lead": "See how FieldOps fits the way your team already works.",
+    "cards": {
+      "hvac": {
+        "title": "HVAC contractors",
+        "body": "Maintenance plans, emergency repairs inside your SLA and the history of every unit."
+      },
+      "cleaning": {
+        "title": "Cleaning companies",
+        "body": "Recurring visits, checklists with photo proof and crews that know where to go next."
+      },
+      "property": {
+        "title": "Property maintenance",
+        "body": "Requests from tenants and managers, response targets and a record of every visit."
+      }
+    },
+    "read": "Read the use case"
+  },
+  "openSource": {
+    "eyebrow": "Open source and self-hosted",
+    "title": "Your data, your server, your rules",
+    "lead": "FieldOps is MIT licensed. Run it on your own server with Docker Compose, or try the hosted preview first.",
+    "comment": "# Run FieldOps on your own server",
+    "items": {
+      "mit": {
+        "title": "MIT license",
+        "body": "Read, change and run all of the code. There is no separate community edition."
+      },
+      "compose": {
+        "title": "Docker Compose",
+        "body": "One compose file starts the web app, the worker and PostgreSQL. The live demo runs on the same setup."
+      },
+      "api": {
+        "title": "OpenAPI 3.1",
+        "body": "Jobs, customers, quotes, invoices and more have REST endpoints, with an interactive reference."
+      },
+      "webhooks": {
+        "title": "Signed webhooks",
+        "body": "Events are written in the same transaction as the change and delivered by Relay, with retries."
+      },
+      "mcp": {
+        "title": "MCP server",
+        "body": "Connect Claude or another MCP client to read jobs, SLA risks and workload with an API key."
+      }
+    },
+    "code": "View the code",
+    "api": "API reference",
+    "relay": "About Relay",
+    "envComment": "# Set passwords and your address (see .env.example)",
+    "codeLabel": "Commands to self-host FieldOps",
+    "runbook": "Read the runbook"
+  },
+  "cta": {
+    "title": "See FieldOps with your own jobs in mind",
+    "lead": "Open the live demo as an owner, a dispatcher or a technician, or book a guided walkthrough."
   }
 }

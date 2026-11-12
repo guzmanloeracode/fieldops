@@ -2,5 +2,265 @@
   "meta": {
     "title": "FieldOps — Software layanan lapangan untuk tim kecil",
     "description": "Jadwalkan pekerjaan, tugaskan teknisi, pantau SLA, dan terima pembayaran di satu tempat. Open source, bisa di-host sendiri, dalam dua bahasa."
+  },
+  "hero": {
+    "badge": "Versi {version}",
+    "badgeLink": "Lihat yang baru",
+    "title": "Software layanan lapangan yang menjaga setiap pekerjaan tetap terkendali",
+    "lead": "Jadwalkan dan tugaskan pekerjaan, beri teknisi semua yang mereka butuhkan di ponsel, jaga waktu respons sesuai SLA, dan pastikan invoice terbayar, dalam satu aplikasi open source.",
+    "github": "Lihat di GitHub",
+    "points": {
+      "mit": "Open source, lisensi MIT",
+      "compose": "Host sendiri dengan Docker Compose",
+      "languages": "Bahasa Inggris dan Bahasa Indonesia"
+    },
+    "demoHint": "Demo langsung memasukkan Anda dengan akun contoh dalam satu klik. Tanpa daftar, datanya fiktif."
+  },
+  "board": {
+    "summary": "Contoh animasi papan jadwal FieldOps: jalur empat teknisi untuk hari ini dan antrean pekerjaan yang belum dijadwalkan. Pekerjaan mendesak diseret ke sebuah jalur, FieldOps menandai bentrok jadwal, pekerjaan itu dipindah ke teknisi yang kosong, dan status pekerjaan lain bergerak dari dalam perjalanan sampai selesai.",
+    "title": "Papan jadwal",
+    "views": {
+      "day": "Hari",
+      "week": "Minggu",
+      "map": "Peta"
+    },
+    "today": "Hari ini",
+    "live": "Langsung",
+    "now": "Sekarang",
+    "queue": "Belum dijadwalkan",
+    "noConflicts": "Tidak ada bentrok",
+    "conflict": "1 bentrok",
+    "overlap": "Bentrok dengan JOB-000137",
+    "sla": "SLA respons",
+    "dueIn": "Tenggat",
+    "minutes": "mnt",
+    "assigned": "Ditugaskan kepada Rizky Ramadhan",
+    "onTrack": "Sesuai target",
+    "status": {
+      "scheduled": "Terjadwal",
+      "enRoute": "Dalam perjalanan",
+      "inProgress": "Dikerjakan",
+      "completed": "Selesai"
+    },
+    "priority": {
+      "urgent": "Mendesak",
+      "high": "Tinggi",
+      "normal": "Normal"
+    },
+    "lanes": {
+      "l1": {
+        "name": "Agus Prasetyo",
+        "initials": "AP",
+        "skills": "AC · freon"
+      },
+      "l2": {
+        "name": "Dewi Lestari",
+        "initials": "DL",
+        "skills": "AC"
+      },
+      "l3": {
+        "name": "Rizky Ramadhan",
+        "initials": "RR",
+        "skills": "AC · pemasangan"
+      },
+      "l4": {
+        "name": "Fajar Nugroho",
+        "initials": "FN",
+        "skills": "AC · listrik"
+      }
+    },
+    "jobs": {
+      "j1": {
+        "title": "Cuci AC 2 unit",
+        "customer": "Klinik Gigi Senyum"
+      },
+      "j2": {
+        "title": "Ganti motor kipas kondensor",
+        "customer": "Apartemen Taman Melati"
+      },
+      "j3": {
+        "title": "Pasang termostat baru",
+        "customer": "Ibu Lestiani"
+      },
+      "j4": {
+        "title": "Isi freon",
+        "customer": "Toko Roti Sari"
+      },
+      "j5": {
+        "title": "Ganti filter",
+        "customer": "Gedung Graha Niaga"
+      },
+      "j6": {
+        "title": "Bersihkan saluran udara",
+        "customer": "Bapak Hendra"
+      },
+      "j7": {
+        "title": "Pasang AC split 1 PK",
+        "customer": "Perpustakaan Cendana"
+      },
+      "j8": {
+        "title": "Ganti kapasitor AC",
+        "customer": "Laundry Jalan Kenari"
+      },
+      "j9": {
+        "title": "Perawatan rutin AC kantor",
+        "customer": "Gedung Graha Niaga"
+      },
+      "j10": {
+        "title": "Cuci AC 4 unit",
+        "customer": "Kafe Kenari"
+      },
+      "q1": {
+        "title": "AC ruang server tidak dingin",
+        "customer": "Kantor Akuntan Cahaya"
+      },
+      "q2": {
+        "title": "Bau apek dari AC",
+        "customer": "Ibu Ratna"
+      },
+      "q3": {
+        "title": "Ganti filter",
+        "customer": "Perumahan Bukit Asri"
+      }
+    }
+  },
+  "lifecycle": {
+    "eyebrow": "Satu sistem, dari awal sampai akhir",
+    "title": "Dari permintaan pertama sampai pembayaran terakhir",
+    "lead": "Setiap pekerjaan di FieldOps menempuh alur yang sama, dan kantor, teknisi, serta pelanggan sama-sama tahu posisinya.",
+    "step": "Langkah {n} dari {total}",
+    "steps": {
+      "request": {
+        "title": "Permintaan",
+        "body": "Pelanggan meminta layanan lewat portalnya, atau Anda menerima telepon. AI dapat menyusun draf pekerjaan, lengkap dengan jenis layanan, estimasi, dan checklist, untuk ditinjau orang.",
+        "alt": "Portal pelanggan berisi permintaan layanan yang terbuka dan yang sudah lewat"
+      },
+      "schedule": {
+        "title": "Jadwalkan",
+        "body": "Seret pekerjaan ke jalur seorang teknisi. FieldOps menandai bentrok jadwal, cuti, dan jam kerja sebelum Anda menyimpan, dan setiap layar langsung diperbarui.",
+        "alt": "Papan jadwal dengan jalur teknisi dan antrean yang belum dijadwalkan"
+      },
+      "onsite": {
+        "title": "Di lokasi",
+        "body": "Teknisi melihat jadwalnya di ponsel, membuka rute, lalu mengetuk Berangkat, Mulai, dan Selesai. Setiap langkah mencatat waktunya.",
+        "alt": "Halaman Jadwal saya milik teknisi di ponsel"
+      },
+      "complete": {
+        "title": "Selesai",
+        "body": "Checklist, foto, catatan, suku cadang, dan tanda tangan pelanggan tercatat di pekerjaan, lalu draf laporan servis disusun dari semuanya.",
+        "alt": "Checklist pekerjaan di ponsel dengan item wajib yang ditandai"
+      },
+      "invoice": {
+        "title": "Invoice",
+        "body": "Ubah pekerjaan yang selesai menjadi invoice dengan harga katalog, pajak, dan PDF bermerek Anda.",
+        "alt": "Invoice dengan rincian item, pajak, pembayaran, dan sisa tagihan"
+      },
+      "paid": {
+        "title": "Terima pembayaran",
+        "body": "Pelanggan membayar online dari portalnya atau lewat tautan pembayaran, dan pengingat terus dikirim sampai invoice lunas.",
+        "alt": "Invoice di portal pelanggan dengan tombol Bayar sekarang"
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "Fitur",
+    "title": "Semua yang dibutuhkan tim layanan",
+    "lead": "Kantor menyusun jadwal, teknisi bekerja dari ponsel, dan tidak ada lagi kertas yang harus dikejar.",
+    "cards": {
+      "dispatch": {
+        "title": "Penjadwalan dan penugasan",
+        "body": "Papan jadwal langsung dengan jalur teknisi, pengecekan bentrok, jam kerja, dan tampilan peta."
+      },
+      "mobile": {
+        "title": "Ruang kerja teknisi",
+        "body": "Jadwal saya, rute, checklist, foto, tanda tangan, dan pencatatan waktu di browser ponsel."
+      },
+      "ai": {
+        "title": "AI membantu, manusia memutuskan",
+        "body": "Menyusun draf pekerjaan dari permintaan, menjawab pertanyaan operasional, dan menulis laporan servis."
+      },
+      "payments": {
+        "title": "Penawaran, invoice, dan pembayaran",
+        "body": "Penawaran disetujui online, invoice dari pekerjaan selesai, pengingat, dan pembayaran kartu."
+      }
+    },
+    "more": "Juga tersedia",
+    "extras": {
+      "sla": "SLA respons dan penyelesaian dengan peringatan risiko",
+      "portal": "Portal pelanggan untuk permintaan, penawaran, dan invoice",
+      "plans": "Rencana perawatan yang terjadwal sendiri",
+      "audit": "Log audit untuk setiap perubahan",
+      "api": "REST API, webhook bertanda tangan, dan server MCP",
+      "languages": "Bahasa Inggris dan Bahasa Indonesia"
+    },
+    "all": "Lihat semua fitur"
+  },
+  "proof": {
+    "eyebrow": "Dibangun secara terbuka",
+    "title": "Dirilis terbuka, diuji sebelum setiap deploy",
+    "lead": "Angka-angka ini dihitung dari repositori publik setiap kali situs ini dibangun.",
+    "releases": "rilis yang sudah terbit",
+    "adrs": "keputusan arsitektur yang dicatat",
+    "e2e": "tes end-to-end yang dijalankan sebelum setiap deploy",
+    "languages": "bahasa, Inggris dan Indonesia",
+    "source": "Dihitung dari CHANGELOG.md, docs/adr, dan rangkaian tes Playwright."
+  },
+  "useCases": {
+    "eyebrow": "Contoh penggunaan",
+    "title": "Dibuat untuk bidang jasa yang menjaga gedung tetap berjalan",
+    "lead": "Lihat bagaimana FieldOps menyesuaikan diri dengan cara kerja tim Anda.",
+    "cards": {
+      "hvac": {
+        "title": "Kontraktor HVAC",
+        "body": "Rencana perawatan, perbaikan darurat sesuai SLA, dan riwayat setiap unit."
+      },
+      "cleaning": {
+        "title": "Perusahaan jasa kebersihan",
+        "body": "Kunjungan rutin, checklist dengan bukti foto, dan kru yang tahu tujuan berikutnya."
+      },
+      "property": {
+        "title": "Perawatan properti",
+        "body": "Permintaan dari penyewa dan pengelola, target respons, dan catatan setiap kunjungan."
+      }
+    },
+    "read": "Baca contoh penggunaan"
+  },
+  "openSource": {
+    "eyebrow": "Open source dan bisa di-host sendiri",
+    "title": "Data Anda, server Anda, aturan Anda",
+    "lead": "FieldOps berlisensi MIT. Jalankan di server Anda sendiri dengan Docker Compose, atau coba dulu pratinjau yang kami host.",
+    "comment": "# Jalankan FieldOps di server Anda sendiri",
+    "items": {
+      "mit": {
+        "title": "Lisensi MIT",
+        "body": "Baca, ubah, dan jalankan seluruh kodenya. Tidak ada edisi komunitas terpisah."
+      },
+      "compose": {
+        "title": "Docker Compose",
+        "body": "Satu file compose menjalankan aplikasi web, worker, dan PostgreSQL. Demo langsung berjalan dengan susunan yang sama."
+      },
+      "api": {
+        "title": "OpenAPI 3.1",
+        "body": "Pekerjaan, pelanggan, penawaran, invoice, dan lainnya punya endpoint REST, dengan referensi interaktif."
+      },
+      "webhooks": {
+        "title": "Webhook bertanda tangan",
+        "body": "Event ditulis dalam transaksi yang sama dengan perubahannya, lalu dikirim oleh Relay dengan percobaan ulang."
+      },
+      "mcp": {
+        "title": "Server MCP",
+        "body": "Hubungkan Claude atau klien MCP lain untuk membaca pekerjaan, risiko SLA, dan beban kerja dengan API key."
+      }
+    },
+    "code": "Lihat kodenya",
+    "api": "Referensi API",
+    "relay": "Tentang Relay",
+    "envComment": "# Isi kata sandi dan alamat Anda (lihat .env.example)",
+    "codeLabel": "Perintah untuk meng-host FieldOps sendiri",
+    "runbook": "Baca runbook"
+  },
+  "cta": {
+    "title": "Bayangkan FieldOps menjalankan pekerjaan Anda sendiri",
+    "lead": "Buka demo langsung sebagai pemilik, dispatcher, atau teknisi, atau jadwalkan tur terpandu."
   }
 }
