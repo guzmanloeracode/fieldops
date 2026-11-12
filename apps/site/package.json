@@ -10,7 +10,8 @@
     "typecheck": "node scripts/facts.mjs && tsc --noEmit",
     "test": "node scripts/facts.mjs && vitest run",
     "test:e2e": "playwright test",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "serve": "node scripts/serve.mjs"
   },
   "dependencies": {
     "@fieldops/config": "workspace:*",
