@@ -13,9 +13,12 @@ interface OutboxRow {
   attempts: number;
 }
 
-type Sender = (m: OutboxRow) => Promise<void>;
+/** One email to send; `reply_to` lets the operator answer a site visitor directly (site.ts). */
+export type Sendable = Pick<OutboxRow, "to_email" | "subject" | "html" | "text"> & { reply_to?: string };
+type Sender = (m: Sendable) => Promise<void>;
 
-function createSender(): Sender | null {
+/** The configured transport: Resend, else SMTP, else none (emails stay queued or fail). */
+export function createSender(): Sender | null {
   if (env.resendApiKey) {
     const resend = new Resend(env.resendApiKey);
     return async (m) => {
@@ -25,6 +28,7 @@ function createSender(): Sender | null {
         subject: m.subject,
         html: m.html,
         text: m.text,
+        ...(m.reply_to ? { replyTo: m.reply_to } : {}),
       });
       if (error) throw new Error(error.message);
     };
@@ -38,6 +42,7 @@ function createSender(): Sender | null {
         subject: m.subject,
         html: m.html,
         text: m.text,
+        ...(m.reply_to ? { replyTo: m.reply_to } : {}),
       });
     };
   }

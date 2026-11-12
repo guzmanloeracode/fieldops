@@ -14,12 +14,14 @@ import { PortalSignIn, portalSignInSubject } from "./portal";
 import { BillingEmail, billingCopy, type BillingEmailProps } from "./billing";
 import { DailyDigestEmail, digestSubject, type DailyDigestProps } from "./digest";
 import { JobCompletedEmail, jobCompletedSubject, type JobCompletedEmailProps } from "./report";
+import { SiteInquiryEmail, siteInquirySubject, type SiteInquiryEmailProps } from "./site";
 
 export { notificationCopy, type NotificationEmailEvent, type NotificationEmailProps } from "./notification";
 export { EMAIL_LOCALES, emailLocale, type EmailLocale } from "./i18n";
 export { billingCopy, type BillingEmailProps } from "./billing";
 export { digestDay, digestSubject, type DailyDigestProps } from "./digest";
 export { formatEmailDate, type JobCompletedEmailProps } from "./report";
+export { type SiteInquiryEmailProps } from "./site";
 
 /** What to send, and the recipient's language (SET-05; English when left out). */
 export type EmailMessage = { locale?: EmailLocale | string | null } & EmailBody;
@@ -41,7 +43,9 @@ type EmailBody =
   | { kind: "daily_digest"; to: string; props: DailyDigestProps }
   | { kind: "report.job_completed"; to: string; props: JobCompletedEmailProps }
   /** Quotes, invoices, receipts and reminders to a customer's contact (0.4). */
-  | { kind: "billing"; to: string; props: BillingEmailProps };
+  | { kind: "billing"; to: string; props: BillingEmailProps }
+  /** A message from the FieldOps Site forms, to the operator only (SITE-06, ADR 025). */
+  | { kind: "site.inquiry"; to: string; props: SiteInquiryEmailProps };
 
 export interface RenderedEmail {
   subject: string;
@@ -85,6 +89,10 @@ export async function renderEmail(message: EmailMessage): Promise<RenderedEmail>
     case "billing":
       subject = billingCopy(message.props).subject;
       element = createElement(BillingEmail, message.props);
+      break;
+    case "site.inquiry":
+      subject = siteInquirySubject(message.props, locale);
+      element = createElement(SiteInquiryEmail, { ...message.props, locale });
       break;
   }
   const [html, text] = await Promise.all([render(element), render(element, { plainText: true })]);

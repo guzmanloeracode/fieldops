@@ -12,6 +12,7 @@ import { scheduleOps } from "./ops";
 import { runSlaMonitor } from "./sla";
 import { runBillingPasses } from "./billing";
 import { BATCH, publishPending, relay } from "./webhooks";
+import { notifyOperator, purgeSite } from "./site";
 
 const command = process.argv[2] ?? "run";
 
@@ -65,7 +66,17 @@ async function run() {
     await deleteExpiredConversations(db);
     // Webhook events (PLT-03): sent ones as long as Relay keeps them (7 days), failed ones 30 days.
     await deleteOldOutboxEvents(db);
+    // FieldOps Site (ADR 025): inquiries are kept 12 months, page views 13 months.
+    await purgeSite(db);
     log.info("maintenance done");
+  });
+
+  // FieldOps Site (SITE-06): email the operator about new contact and demo messages, once a minute.
+  await boss.createQueue("site-inquiries");
+  await boss.schedule("site-inquiries", "* * * * *", {}, { tz: "UTC" });
+  await boss.work("site-inquiries", async () => {
+    const n = await notifyOperator(db);
+    if (n) log.info({ n }, "operator notified of site inquiries");
   });
 
   // SLA monitor (SLA-03): moves jobs along their deadlines and raises at-risk and breached alerts once.

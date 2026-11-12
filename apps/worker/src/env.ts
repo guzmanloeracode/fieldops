@@ -28,6 +28,12 @@ export const env = {
   appDbPassword: process.env.APP_DB_PASSWORD,
   logLevel: process.env.LOG_LEVEL ?? "info",
   version: process.env.APP_VERSION ?? "dev",
+  /**
+   * FieldOps Site (ADR 025): new contact and demo messages are emailed here when an email transport is set. The
+   * notice is in OPERATOR_LOCALE ("en" or "id").
+   */
+  operatorEmail: process.env.OPERATOR_EMAIL || undefined,
+  operatorLocale: process.env.OPERATOR_LOCALE || "en",
   /** Outgoing webhooks (PLT-03): outbox events are posted to Relay with one service key. */
   relay: {
     url: process.env.RELAY_URL || undefined,
