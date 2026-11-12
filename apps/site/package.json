@@ -1,0 +1,41 @@
+{
+  "name": "@fieldops/site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/facts.mjs && next dev --port 3300",
+    "build": "node scripts/facts.mjs && next build && node scripts/postbuild.mjs",
+    "lint": "eslint src e2e scripts",
+    "typecheck": "node scripts/facts.mjs && tsc --noEmit",
+    "test": "node scripts/facts.mjs && vitest run",
+    "test:e2e": "playwright test",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "^16.4.6",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.70.0",
+    "next": "^16.4.6",
+    "next-intl": "^4.14.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@fieldops/config": "workspace:*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.0"
+  }
+}

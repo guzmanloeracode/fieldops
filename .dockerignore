@@ -10,5 +10,9 @@
 **/playwright-report
 **/test-results
 .git
-docs
+# The site reads docs/adr for its facts (apps/site/scripts/facts.mjs); the rest of docs stays out.
+docs/*
+!docs/adr
+apps/site/out
+apps/site/src/generated
 infra/placeholder

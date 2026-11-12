@@ -3,18 +3,21 @@
 # PostgreSQL that is migrated and seeded first. Nothing touches the live stack or the dev database.
 #   infra/deploy/e2e.sh                 # images tagged with HEAD (built by release.sh)
 #   TAG=<commit> infra/deploy/e2e.sh
+#   E2E_WEB=0 infra/deploy/e2e.sh       # only the site's specs (apps/site/e2e); E2E_SITE=0 skips them
+# Extra arguments go to the web app's Playwright run.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TAG="${TAG:-$(git -C "$ROOT" rev-parse --short=12 HEAD)}"
 PORT="${E2E_PORT:-3200}"
+SITE_PORT="${E2E_SITE_PORT:-3201}"
 NAME="fieldops-e2e-$$"
 PASSWORD="demo-e2e-$(openssl rand -hex 6)"
 DB_URL="postgres://fieldops:fieldops@$NAME-db:5432/fieldops"
 
 RELAY_KEY="rk_e2e_$(openssl rand -hex 8)"
 
-cleanup() { docker rm -f "$NAME-web" "$NAME-db" "$NAME-relay" >/dev/null 2>&1 || true; docker network rm "$NAME" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f "$NAME-web" "$NAME-db" "$NAME-relay" "$NAME-site" >/dev/null 2>&1 || true; docker network rm "$NAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 docker network create "$NAME" >/dev/null
@@ -39,5 +42,16 @@ docker run -d --name "$NAME-web" --network "$NAME" --memory 512m -p "127.0.0.1:$
   -e BETTER_AUTH_SECRET="$(openssl rand -hex 32)" "fieldops-web:$TAG" >/dev/null
 for i in $(seq 1 60); do curl -fsS "http://localhost:$PORT/api/health" >/dev/null 2>&1 && break; [ "$i" = 60 ] && { echo "web did not start"; exit 1; }; sleep 1; done
 
-cd "$ROOT/apps/web"
-PLAYWRIGHT_BASE_URL="http://localhost:$PORT" DEMO_PASSWORD="$PASSWORD" pnpm exec playwright test --workers=1 --reporter=line "$@"
+if [ "${E2E_WEB:-1}" != "0" ]; then
+  (cd "$ROOT/apps/web" && PLAYWRIGHT_BASE_URL="http://localhost:$PORT" DEMO_PASSWORD="$PASSWORD" \
+    pnpm exec playwright test --workers=1 --reporter=line "$@")
+fi
+
+# The site image, as in production: nginx serving the export, with /api/contact and /api/hit forwarded to this web.
+if [ "${E2E_SITE:-1}" != "0" ]; then
+  docker run -d --name "$NAME-site" --network "$NAME" --memory 48m -p "127.0.0.1:$SITE_PORT:8080" \
+    -e WEB_UPSTREAM="http://$NAME-web:3000" -e SITE_COMMIT="$TAG" "fieldops-site:$TAG" >/dev/null
+  for i in $(seq 1 30); do curl -fsS "http://localhost:$SITE_PORT/version.json" >/dev/null 2>&1 && break; [ "$i" = 30 ] && { echo "site did not start"; exit 1; }; sleep 1; done
+  (cd "$ROOT/apps/site" && PLAYWRIGHT_BASE_URL="http://localhost:$SITE_PORT" E2E_WEB_URL="http://localhost:$PORT" \
+    E2E_DB_CONTAINER="$NAME-db" pnpm exec playwright test --reporter=line)
+fi

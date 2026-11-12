@@ -1,0 +1,14 @@
+{
+  "contact": {
+    "meta": {
+      "title": "Kontak",
+      "description": "Ada pertanyaan tentang FieldOps, hosting sendiri, atau API? Kirim pesan kepada kami."
+    }
+  },
+  "demo": {
+    "meta": {
+      "title": "Jadwalkan demo",
+      "description": "Tur terpandu FieldOps yang disesuaikan dengan cara kerja tim Anda."
+    }
+  }
+}

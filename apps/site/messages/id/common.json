@@ -1,0 +1,63 @@
+{
+  "skip": "Langsung ke konten",
+  "tagline": "Software layanan lapangan untuk tim servis kecil: pekerjaan, penjadwalan, SLA, dan pembayaran di satu tempat.",
+  "nav": {
+    "label": "Utama",
+    "menu": "Menu",
+    "open": "Buka menu",
+    "close": "Tutup menu"
+  },
+  "routes": {
+    "home": "Beranda",
+    "features": "Fitur",
+    "featuresDispatch": "Penjadwalan",
+    "featuresMobile": "Aplikasi teknisi",
+    "featuresAi": "AI",
+    "featuresPayments": "Pembayaran",
+    "pricing": "Harga",
+    "useCases": "Contoh penggunaan",
+    "useCasesHvac": "HVAC",
+    "useCasesCleaning": "Jasa kebersihan",
+    "useCasesProperty": "Perawatan properti",
+    "changelog": "Catatan rilis",
+    "blog": "Blog",
+    "contact": "Kontak",
+    "demo": "Jadwalkan demo",
+    "privacy": "Privasi",
+    "terms": "Ketentuan"
+  },
+  "cta": {
+    "liveDemo": "Coba demo langsung",
+    "signIn": "Masuk",
+    "bookDemo": "Jadwalkan demo",
+    "github": "Lihat di GitHub",
+    "apiDocs": "Referensi API",
+    "contact": "Hubungi kami",
+    "learnMore": "Selengkapnya"
+  },
+  "language": {
+    "label": "Bahasa",
+    "en": "English",
+    "id": "Bahasa Indonesia"
+  },
+  "theme": {
+    "toDark": "Ganti ke tema gelap",
+    "toLight": "Ganti ke tema terang"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "footer": {
+    "product": "Produk",
+    "resources": "Sumber daya",
+    "company": "Perusahaan",
+    "relay": "Relay (pengiriman event)",
+    "demoNote": "Demo langsung memakai bisnis, orang, dan data fiktif, dan diatur ulang setiap malam.",
+    "builtBy": "Dibuat oleh Ahmad Izzat Maulana",
+    "license": "Lisensi MIT",
+    "version": "Situs {version}"
+  },
+  "sample": "Contoh",
+  "planned": "Rencana",
+  "comingSoon": "Segera hadir"
+}

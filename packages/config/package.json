@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./tsconfig.json": "./tsconfig.json",
-    "./vitest": "./vitest.ts"
+    "./vitest": "./vitest.ts",
+    "./tokens.css": "./styles/tokens.css"
   }
 }

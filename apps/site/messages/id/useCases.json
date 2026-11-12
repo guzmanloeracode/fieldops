@@ -1,0 +1,26 @@
+{
+  "hub": {
+    "meta": {
+      "title": "Contoh penggunaan",
+      "description": "Cara kontraktor HVAC, perusahaan jasa kebersihan, dan tim perawatan properti menjalankan pekerjaan dengan FieldOps."
+    }
+  },
+  "hvac": {
+    "meta": {
+      "title": "FieldOps untuk kontraktor HVAC",
+      "description": "Rencana perawatan, perbaikan dengan target SLA, dan riwayat peralatan untuk tim AC dan ventilasi."
+    }
+  },
+  "cleaning": {
+    "meta": {
+      "title": "FieldOps untuk jasa kebersihan",
+      "description": "Kunjungan rutin, checklist dengan bukti foto, dan kru yang selalu tahu tujuan berikutnya."
+    }
+  },
+  "property": {
+    "meta": {
+      "title": "FieldOps untuk perawatan properti",
+      "description": "Permintaan kerja dari penyewa dan pengelola, target waktu respons, dan catatan jelas untuk setiap kunjungan."
+    }
+  }
+}

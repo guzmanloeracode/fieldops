@@ -16,3 +16,7 @@ packages/*/coverage/
 
 # Copied from maplibre-gl by apps/web/scripts/copy-map-worker.mjs
 apps/web/public/maplibre-gl-worker.mjs
+
+# Static export and build-time facts of the marketing site
+apps/site/out/
+apps/site/src/generated/

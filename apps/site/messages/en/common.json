@@ -1,0 +1,63 @@
+{
+  "skip": "Skip to content",
+  "tagline": "Field service software for small service teams: jobs, dispatch, SLAs and payments in one place.",
+  "nav": {
+    "label": "Main",
+    "menu": "Menu",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "routes": {
+    "home": "Home",
+    "features": "Features",
+    "featuresDispatch": "Dispatch",
+    "featuresMobile": "Technician app",
+    "featuresAi": "AI",
+    "featuresPayments": "Payments",
+    "pricing": "Pricing",
+    "useCases": "Use cases",
+    "useCasesHvac": "HVAC",
+    "useCasesCleaning": "Cleaning",
+    "useCasesProperty": "Property maintenance",
+    "changelog": "Changelog",
+    "blog": "Blog",
+    "contact": "Contact",
+    "demo": "Book a demo",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "cta": {
+    "liveDemo": "Try the live demo",
+    "signIn": "Sign in",
+    "bookDemo": "Book a demo",
+    "github": "View on GitHub",
+    "apiDocs": "API reference",
+    "contact": "Contact us",
+    "learnMore": "Learn more"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "id": "Bahasa Indonesia"
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "footer": {
+    "product": "Product",
+    "resources": "Resources",
+    "company": "Company",
+    "relay": "Relay (event delivery)",
+    "demoNote": "The live demo uses fictional businesses, people and data, and resets every night.",
+    "builtBy": "Built by Ahmad Izzat Maulana",
+    "license": "MIT license",
+    "version": "Site {version}"
+  },
+  "sample": "Sample",
+  "planned": "Planned",
+  "comingSoon": "Coming soon"
+}

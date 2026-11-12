@@ -1,0 +1,14 @@
+{
+  "contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Questions about FieldOps, self-hosting or the API? Send us a message."
+    }
+  },
+  "demo": {
+    "meta": {
+      "title": "Book a demo",
+      "description": "A guided walkthrough of FieldOps, shaped around how your team works."
+    }
+  }
+}

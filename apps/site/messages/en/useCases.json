@@ -1,0 +1,26 @@
+{
+  "hub": {
+    "meta": {
+      "title": "Use cases",
+      "description": "How HVAC contractors, cleaning companies and property maintenance teams can run their work on FieldOps."
+    }
+  },
+  "hvac": {
+    "meta": {
+      "title": "FieldOps for HVAC contractors",
+      "description": "Maintenance plans, SLA-backed repairs and equipment history for heating, ventilation and air conditioning teams."
+    }
+  },
+  "cleaning": {
+    "meta": {
+      "title": "FieldOps for cleaning companies",
+      "description": "Recurring visits, checklists with photo proof and crews that always know where to go next."
+    }
+  },
+  "property": {
+    "meta": {
+      "title": "FieldOps for property maintenance",
+      "description": "Work orders from tenants and managers, response-time targets and a clear record of every visit."
+    }
+  }
+}

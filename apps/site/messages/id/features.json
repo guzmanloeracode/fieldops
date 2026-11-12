@@ -1,0 +1,32 @@
+{
+  "hub": {
+    "meta": {
+      "title": "Fitur",
+      "description": "Papan jadwal, ruang kerja teknisi, pemantauan SLA, penawaran, invoice, pembayaran online, dan asisten AI untuk tim layanan lapangan."
+    }
+  },
+  "dispatch": {
+    "meta": {
+      "title": "Penjadwalan dan penugasan",
+      "description": "Seret pekerjaan ke papan jadwal langsung, cegah bentrok jadwal, dan lihat hari setiap teknisi di peta."
+    }
+  },
+  "mobile": {
+    "meta": {
+      "title": "Ruang kerja teknisi",
+      "description": "Hari kerja teknisi di ponselnya: rute, checklist, foto, tanda tangan, dan pencatatan waktu."
+    }
+  },
+  "ai": {
+    "meta": {
+      "title": "AI untuk layanan lapangan",
+      "description": "AI yang menyusun draf pekerjaan dari permintaan pelanggan, menjawab pertanyaan operasional, dan menulis laporan servis, tetap dengan kendali manusia."
+    }
+  },
+  "payments": {
+    "meta": {
+      "title": "Penawaran, invoice, dan pembayaran",
+      "description": "Kirim penawaran yang disetujui pelanggan secara online, ubah pekerjaan selesai jadi invoice, dan terima pembayaran kartu."
+    }
+  }
+}

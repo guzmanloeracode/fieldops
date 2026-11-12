@@ -1,4 +1,4 @@
-# FieldOps production stack (PRD §15.3). Only the web container is published, on localhost, behind the host's
+# FieldOps production stack (PRD §15.3). Only web and site are published, on localhost, behind the host's
 # reverse proxy. Postgres stays on the internal Docker network.
 #   docker compose --env-file /etc/fieldops/fieldops.env -f infra/compose/compose.yml up -d
 name: fieldops
@@ -81,6 +81,18 @@ services:
       migrate: { condition: service_completed_successfully }
     mem_limit: 384m
     cpus: 1.0
+    cap_drop: [ALL]
+
+  # FieldOps Site (PRD §12): static pages on nginx; /api/contact and /api/hit go to web over this network.
+  site:
+    <<: *common
+    image: fieldops-site:${TAG:-latest}
+    environment:
+      SITE_COMMIT: ${TAG:-local}
+    ports:
+      - "127.0.0.1:${SITE_PORT:-8099}:8080"
+    mem_limit: 48m
+    cpus: 0.5
     cap_drop: [ALL]
 
 volumes:

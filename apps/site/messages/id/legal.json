@@ -1,0 +1,14 @@
+{
+  "privacy": {
+    "meta": {
+      "title": "Kebijakan privasi (contoh)",
+      "description": "Apa yang dikumpulkan situs ini dan demo FieldOps, untuk apa, dan berapa lama disimpan. Teks contoh untuk ditinjau."
+    }
+  },
+  "terms": {
+    "meta": {
+      "title": "Ketentuan layanan (contoh)",
+      "description": "Contoh ketentuan layanan FieldOps. Bukan nasihat hukum; tinjau sebelum digunakan."
+    }
+  }
+}

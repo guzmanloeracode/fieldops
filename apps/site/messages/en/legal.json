@@ -1,0 +1,14 @@
+{
+  "privacy": {
+    "meta": {
+      "title": "Privacy policy (sample)",
+      "description": "What this site and the FieldOps demo collect, why, and how long it is kept. Sample text for review."
+    }
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms of service (sample)",
+      "description": "Sample terms of service for FieldOps. Not legal advice; review before use."
+    }
+  }
+}

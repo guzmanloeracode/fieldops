@@ -1,0 +1,32 @@
+{
+  "hub": {
+    "meta": {
+      "title": "Features",
+      "description": "Dispatch board, technician workspace, SLA tracking, quotes, invoices, online payments and an AI assistant for field service teams."
+    }
+  },
+  "dispatch": {
+    "meta": {
+      "title": "Scheduling and dispatch",
+      "description": "Drag jobs onto a live board, catch conflicts before they happen and see every technician's day on a map."
+    }
+  },
+  "mobile": {
+    "meta": {
+      "title": "Technician workspace",
+      "description": "Your technicians' day on their phone: directions, checklists, photos, signatures and time tracking."
+    }
+  },
+  "ai": {
+    "meta": {
+      "title": "AI for field service",
+      "description": "AI that drafts jobs from customer requests, answers questions about your operation and writes service reports, with a person in control."
+    }
+  },
+  "payments": {
+    "meta": {
+      "title": "Quotes, invoices and payments",
+      "description": "Send quotes customers approve online, turn finished jobs into invoices and get paid by card."
+    }
+  }
+}
