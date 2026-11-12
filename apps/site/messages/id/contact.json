@@ -3,12 +3,127 @@
     "meta": {
       "title": "Kontak",
       "description": "Ada pertanyaan tentang FieldOps, hosting sendiri, atau API? Kirim pesan kepada kami."
+    },
+    "hero": {
+      "eyebrow": "Kontak",
+      "title": "Bicara langsung dengan tim pembuat FieldOps",
+      "lead": "Pertanyaan soal produk, menjalankannya di server sendiri, API, atau daftar tunggu Cloud Pro — kirim pesan dan kami jawab lewat email."
+    },
+    "formTitle": "Kirim pesan",
+    "submit": "Kirim pesan",
+    "sentTitle": "Terima kasih, {name} — pesan Anda sudah terkirim",
+    "sentBody": "Kami akan menjawab ke {email}. Jika balasan tidak muncul, periksa folder spam Anda.",
+    "asideTitle": "Cara lain mendapat jawaban",
+    "aside": {
+      "demo": {
+        "title": "Coba sendiri",
+        "body": "Demo langsung punya semua peran yang siap dipakai masuk, dengan data fiktif yang diatur ulang setiap malam."
+      },
+      "github": {
+        "title": "Hosting sendiri dan kode",
+        "body": "Panduan instalasi, keputusan arsitektur, dan issue ada di GitHub."
+      },
+      "api": {
+        "title": "Referensi API",
+        "body": "Setiap endpoint, event webhook, dan server MCP, lengkap dengan dokumentasinya."
+      }
     }
   },
   "demo": {
     "meta": {
       "title": "Jadwalkan demo",
       "description": "Tur terpandu FieldOps yang disesuaikan dengan cara kerja tim Anda."
+    },
+    "hero": {
+      "eyebrow": "Jadwalkan demo",
+      "title": "Lihat FieldOps dengan pekerjaan Anda sebagai contoh",
+      "lead": "Ceritakan tentang tim Anda dan apa yang ingin Anda lihat. Kami siapkan tur online dan menjawab pertanyaan Anda di sepanjang tur."
+    },
+    "formTitle": "Minta demo",
+    "submit": "Minta demo",
+    "sentTitle": "Terima kasih, {name} — kami akan menghubungi Anda",
+    "sentBody": "Kami akan mengirim email ke {email} untuk mencari waktu yang cocok. Jika balasan tidak muncul, periksa folder spam Anda.",
+    "asideTitle": "Isi demo",
+    "covers": {
+      "board": "Penjadwalan dan penugasan di papan jadwal langsung, lengkap dengan bentrok jadwal dan target SLA",
+      "technician": "Hari kerja teknisi di ponsel: checklist, foto, dan tanda tangan",
+      "money": "Dari penawaran ke invoice hingga pembayaran online, plus portal pelanggan",
+      "you": "Pertanyaan Anda: bagaimana pekerjaan, tim, dan pelanggan Anda akan berjalan di FieldOps"
+    },
+    "selfServe": "Lebih suka menjelajah sendiri? Demo langsung terbuka untuk semua orang, tanpa perlu mendaftar."
+  },
+  "form": {
+    "required": "Wajib",
+    "optional": "Opsional",
+    "name": "Nama",
+    "email": "Email kantor",
+    "emailHint": "Hanya kami pakai untuk membalas Anda.",
+    "company": "Perusahaan",
+    "teamSize": "Ukuran tim",
+    "teamSizeNone": "Pilih ukuran",
+    "teamSizes": {
+      "1": "Hanya saya",
+      "2-5": "2–5 orang",
+      "6-15": "6–15 orang",
+      "16-50": "16–50 orang",
+      "51+": "Lebih dari 50"
+    },
+    "topic": "Topik",
+    "topics": {
+      "general": "Pertanyaan umum",
+      "self_hosting": "Hosting FieldOps sendiri",
+      "api": "API dan integrasi",
+      "waitlist": "Daftar tunggu Cloud Pro"
+    },
+    "focus": "Apa yang perlu kami tekankan?",
+    "focuses": {
+      "overview": "Gambaran lengkap",
+      "dispatch": "Penjadwalan dan penugasan",
+      "technicians": "Aplikasi teknisi",
+      "payments": "Penawaran, invoice, dan pembayaran",
+      "ai": "Fitur AI",
+      "api": "API dan integrasi"
+    },
+    "message": "Pesan",
+    "messageHint": "Minimal 10 karakter.",
+    "demoMessage": "Ada yang perlu kami ketahui?",
+    "demoMessageHint": "Misalnya, cara Anda menjadwalkan pekerjaan saat ini.",
+    "waitlistMessageHint": "Opsional: apa yang Anda butuhkan dari Cloud Pro.",
+    "honeypot": "Biarkan kolom ini kosong",
+    "sending": "Mengirim…",
+    "privacy": "Kami menyimpan isian Anda untuk membalas dan menyimpannya selama 12 bulan. <link>Privasi</link>",
+    "summaryTitle": "Ada yang perlu diperbaiki di formulir",
+    "another": "Kirim pesan lain",
+    "errors": {
+      "name": {
+        "required": "Masukkan nama Anda",
+        "too_long": "Gunakan paling banyak 120 karakter"
+      },
+      "email": {
+        "required": "Masukkan alamat email Anda",
+        "invalid": "Masukkan alamat email seperti nama@perusahaan.com",
+        "too_long": "Gunakan paling banyak 254 karakter"
+      },
+      "company": {
+        "too_long": "Gunakan paling banyak 160 karakter"
+      },
+      "team_size": {
+        "invalid": "Pilih salah satu ukuran"
+      },
+      "topic": {
+        "invalid": "Pilih salah satu topik"
+      },
+      "message": {
+        "required": "Tulis pesan singkat",
+        "too_short": "Tambahkan beberapa kata lagi (minimal 10 karakter)",
+        "too_long": "Gunakan kurang dari 4.000 karakter"
+      },
+      "form": {
+        "too_fast": "Cepat sekali! Periksa formulir, lalu kirim lagi.",
+        "rate_limited": "Anda sudah mengirim beberapa pesan dalam waktu singkat. Coba lagi nanti.",
+        "network": "Kami tidak dapat terhubung ke server. Periksa koneksi Anda, lalu coba lagi.",
+        "invalid": "Terjadi kesalahan. Coba lagi."
+      }
     }
   }
 }

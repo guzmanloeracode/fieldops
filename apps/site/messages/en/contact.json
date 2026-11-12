@@ -3,12 +3,127 @@
     "meta": {
       "title": "Contact",
       "description": "Questions about FieldOps, self-hosting or the API? Send us a message."
+    },
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Talk to the people who build FieldOps",
+      "lead": "Questions about the product, running it on your own server, the API, or the Cloud Pro waitlist — send a message and we'll answer by email."
+    },
+    "formTitle": "Send us a message",
+    "submit": "Send message",
+    "sentTitle": "Thanks, {name} — your message is on its way",
+    "sentBody": "We'll answer at {email}. If you don't see a reply, check your spam folder.",
+    "asideTitle": "Other ways to get answers",
+    "aside": {
+      "demo": {
+        "title": "Try it yourself",
+        "body": "The live demo has every role ready to sign in, with fictional data that resets every night."
+      },
+      "github": {
+        "title": "Self-hosting and code",
+        "body": "Setup, the architecture decisions and issues live on GitHub."
+      },
+      "api": {
+        "title": "API reference",
+        "body": "Every endpoint, webhook event and the MCP server, documented."
+      }
     }
   },
   "demo": {
     "meta": {
       "title": "Book a demo",
       "description": "A guided walkthrough of FieldOps, shaped around how your team works."
+    },
+    "hero": {
+      "eyebrow": "Book a demo",
+      "title": "See FieldOps with your own work in mind",
+      "lead": "Tell us about your team and what you want to see. We'll set up an online walkthrough and answer your questions as we go."
+    },
+    "formTitle": "Request a demo",
+    "submit": "Request a demo",
+    "sentTitle": "Thanks, {name} — we'll be in touch",
+    "sentBody": "We'll email {email} to find a time that works. If you don't see a reply, check your spam folder.",
+    "asideTitle": "What a demo covers",
+    "covers": {
+      "board": "Scheduling and dispatch on the live board, with conflicts and SLA targets",
+      "technician": "A technician's day on the phone: checklist, photos and signature",
+      "money": "From quote to invoice to online payment, and the customer portal",
+      "you": "Your questions: how your jobs, people and customers would fit"
+    },
+    "selfServe": "Prefer to explore on your own? The live demo is open to everyone, no sign-up needed."
+  },
+  "form": {
+    "required": "Required",
+    "optional": "Optional",
+    "name": "Name",
+    "email": "Work email",
+    "emailHint": "We only use it to reply to you.",
+    "company": "Company",
+    "teamSize": "Team size",
+    "teamSizeNone": "Choose a size",
+    "teamSizes": {
+      "1": "Just me",
+      "2-5": "2–5 people",
+      "6-15": "6–15 people",
+      "16-50": "16–50 people",
+      "51+": "More than 50"
+    },
+    "topic": "Topic",
+    "topics": {
+      "general": "A general question",
+      "self_hosting": "Self-hosting FieldOps",
+      "api": "API and integrations",
+      "waitlist": "Cloud Pro waitlist"
+    },
+    "focus": "What should we focus on?",
+    "focuses": {
+      "overview": "A full overview",
+      "dispatch": "Scheduling and dispatch",
+      "technicians": "The technician app",
+      "payments": "Quotes, invoices and payments",
+      "ai": "AI features",
+      "api": "API and integrations"
+    },
+    "message": "Message",
+    "messageHint": "At least 10 characters.",
+    "demoMessage": "Anything we should know?",
+    "demoMessageHint": "For example, how you schedule work today.",
+    "waitlistMessageHint": "Optional: what you'd need from Cloud Pro.",
+    "honeypot": "Leave this field empty",
+    "sending": "Sending…",
+    "privacy": "We store what you send to reply to you and keep it for 12 months. <link>Privacy</link>",
+    "summaryTitle": "There's a problem with the form",
+    "another": "Send another message",
+    "errors": {
+      "name": {
+        "required": "Enter your name",
+        "too_long": "Use 120 characters or fewer"
+      },
+      "email": {
+        "required": "Enter your email address",
+        "invalid": "Enter an email address like name@company.com",
+        "too_long": "Use 254 characters or fewer"
+      },
+      "company": {
+        "too_long": "Use 160 characters or fewer"
+      },
+      "team_size": {
+        "invalid": "Choose one of the sizes"
+      },
+      "topic": {
+        "invalid": "Choose one of the topics"
+      },
+      "message": {
+        "required": "Write a short message",
+        "too_short": "Add a few more words (at least 10 characters)",
+        "too_long": "Keep it under 4,000 characters"
+      },
+      "form": {
+        "too_fast": "That was quick! Check the form, then send it again.",
+        "rate_limited": "You've sent several messages in a short time. Please try again later.",
+        "network": "We couldn't reach our server. Check your connection and try again.",
+        "invalid": "Something went wrong. Please try again."
+      }
     }
   }
 }

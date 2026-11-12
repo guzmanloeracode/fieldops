@@ -50,7 +50,9 @@ createServer(async (req, res) => {
       headers: {
         "content-type": req.headers["content-type"] ?? "",
         "user-agent": req.headers["user-agent"] ?? "",
-        "x-real-ip": "127.0.0.1",
+        // Like the site's nginx, which passes on the address the host's proxy set; tests set it per visitor.
+        "x-real-ip": req.headers["x-real-ip"] ?? "127.0.0.1",
+        "x-forwarded-host": req.headers.host ?? "",
       },
     });
     const headers = {};
