@@ -25,6 +25,7 @@ import assistant from "../../messages/en/assistant.json";
 import pay from "../../messages/en/pay.json";
 import apiKeys from "../../messages/en/apiKeys.json";
 import webhooks from "../../messages/en/webhooks.json";
+import site from "../../messages/en/site.json";
 import authId from "../../messages/id/auth.json";
 import commonId from "../../messages/id/common.json";
 import customersId from "../../messages/id/customers.json";
@@ -49,6 +50,7 @@ import assistantId from "../../messages/id/assistant.json";
 import payId from "../../messages/id/pay.json";
 import apiKeysId from "../../messages/id/apiKeys.json";
 import webhooksId from "../../messages/id/webhooks.json";
+import siteId from "../../messages/id/site.json";
 
 // One file per namespace and language. English is complete; Bahasa Indonesia (SET-05, 0.4) is laid over it, so a
 // key that isn't translated yet shows in English rather than as its raw key.
@@ -77,6 +79,7 @@ const en = {
   pay,
   apiKeys,
   webhooks,
+  site,
 };
 const id = {
   auth: authId,
@@ -103,6 +106,7 @@ const id = {
   pay: payId,
   apiKeys: apiKeysId,
   webhooks: webhooksId,
+  site: siteId,
 };
 
 const messages: Record<Locale, typeof en> = { en, id: mergeMessages(en, id) };

@@ -54,6 +54,14 @@ const schema = z.object({
   /** Requests per minute on /api/v1 (PLT-04). 0 turns a limit off. */
   API_KEY_RATE_LIMIT: z.coerce.number().int().min(0).default(300),
   API_USER_RATE_LIMIT: z.coerce.number().int().min(0).default(600),
+  /**
+   * FieldOps Site (ADR 025). OPERATOR_PASSWORD turns on /operator (HTTP Basic auth, user "operator"); without it
+   * the page doesn't exist. The rate limits apply per visitor (hashed IP address); 0 turns a limit off.
+   */
+  OPERATOR_PASSWORD: z.string().min(12).optional(),
+  SITE_INQUIRY_HOURLY_LIMIT: z.coerce.number().int().min(0).default(5),
+  SITE_INQUIRY_DAILY_LIMIT: z.coerce.number().int().min(0).default(20),
+  SITE_HIT_HOURLY_LIMIT: z.coerce.number().int().min(0).default(120),
   /** Google sign-in (AUTH-02). The button only shows when both are set. */
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),

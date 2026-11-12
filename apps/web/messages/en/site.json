@@ -1,0 +1,75 @@
+{
+  "reply": {
+    "sentTitle": "Thanks — your message is on its way",
+    "sentDemoTitle": "Thanks — we'll be in touch about your demo",
+    "sentBody": "We reply by email, usually within two working days.",
+    "errorTitle": "Your message wasn't sent",
+    "errorBody": "Please fix the following, then send the form again. Your browser's Back button keeps what you typed.",
+    "rateLimited": "Too many messages from your connection. Please try again later.",
+    "back": "Back to the form",
+    "home": "Back to the FieldOps site",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "team_size": "Team size",
+      "topic": "Topic",
+      "message": "Message"
+    },
+    "errors": {
+      "required": "is required",
+      "invalid": "isn't valid",
+      "too_long": "is too long",
+      "too_short": "is too short"
+    }
+  },
+  "operator": {
+    "title": "Operator",
+    "description": "Messages and page views from the FieldOps Site. Only people with the operator password see this page.",
+    "openSite": "Open the site",
+    "inquiries": "Inquiries",
+    "status": {
+      "label": "Status",
+      "all": "All",
+      "new": "New",
+      "handled": "Handled",
+      "spam": "Spam"
+    },
+    "kind": {
+      "label": "Kind",
+      "all": "All",
+      "contact": "Contact",
+      "demo": "Demo",
+      "waitlist": "Waitlist"
+    },
+    "empty": "No inquiries here.",
+    "emptyHint": "Messages from the site's contact and Book a demo forms show up here.",
+    "received": "Received {date}",
+    "language": {
+      "en": "English",
+      "id": "Bahasa Indonesia"
+    },
+    "teamSize": "Team: {size}",
+    "topic": "Topic: {topic}",
+    "noMessage": "No message",
+    "reply": "Reply",
+    "markHandled": "Mark handled",
+    "markNew": "Mark as new",
+    "markSpam": "Spam",
+    "more": "More",
+    "delete": "Delete permanently",
+    "deleteHint": "Deletes this message for good.",
+    "notified": "Emailed to the operator",
+    "views": "Site views",
+    "viewsPeriod": "Last 30 days, counted per page and day without cookies or IP addresses.",
+    "totalViews": "{count, plural, =0 {No views} one {# view} other {# views}}",
+    "perDay": "Views per day",
+    "day": "Day",
+    "count": "Views",
+    "topPages": "Top pages",
+    "page": "Page",
+    "topReferrers": "Top referring sites",
+    "referrer": "Site",
+    "noReferrers": "No referring sites yet."
+  }
+}

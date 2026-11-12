@@ -1,0 +1,75 @@
+{
+  "reply": {
+    "sentTitle": "Terima kasih — pesan Anda sudah terkirim",
+    "sentDemoTitle": "Terima kasih — kami akan menghubungi Anda soal demo",
+    "sentBody": "Kami membalas lewat email, biasanya dalam dua hari kerja.",
+    "errorTitle": "Pesan Anda belum terkirim",
+    "errorBody": "Perbaiki hal berikut, lalu kirim formulir lagi. Tombol Kembali di browser menyimpan isian Anda.",
+    "rateLimited": "Terlalu banyak pesan dari koneksi Anda. Coba lagi nanti.",
+    "back": "Kembali ke formulir",
+    "home": "Kembali ke situs FieldOps",
+    "fields": {
+      "name": "Nama",
+      "email": "Email",
+      "company": "Perusahaan",
+      "team_size": "Ukuran tim",
+      "topic": "Topik",
+      "message": "Pesan"
+    },
+    "errors": {
+      "required": "wajib diisi",
+      "invalid": "tidak valid",
+      "too_long": "terlalu panjang",
+      "too_short": "terlalu pendek"
+    }
+  },
+  "operator": {
+    "title": "Operator",
+    "description": "Pesan dan kunjungan halaman dari situs FieldOps. Hanya pemegang kata sandi operator yang bisa melihat halaman ini.",
+    "openSite": "Buka situs",
+    "inquiries": "Pesan masuk",
+    "status": {
+      "label": "Status",
+      "all": "Semua",
+      "new": "Baru",
+      "handled": "Ditangani",
+      "spam": "Spam"
+    },
+    "kind": {
+      "label": "Jenis",
+      "all": "Semua",
+      "contact": "Kontak",
+      "demo": "Demo",
+      "waitlist": "Daftar tunggu"
+    },
+    "empty": "Tidak ada pesan di sini.",
+    "emptyHint": "Pesan dari formulir kontak dan Jadwalkan demo di situs akan muncul di sini.",
+    "received": "Diterima {date}",
+    "language": {
+      "en": "English",
+      "id": "Bahasa Indonesia"
+    },
+    "teamSize": "Tim: {size}",
+    "topic": "Topik: {topic}",
+    "noMessage": "Tanpa pesan",
+    "reply": "Balas",
+    "markHandled": "Tandai ditangani",
+    "markNew": "Tandai baru",
+    "markSpam": "Spam",
+    "more": "Lainnya",
+    "delete": "Hapus permanen",
+    "deleteHint": "Menghapus pesan ini selamanya.",
+    "notified": "Sudah dikirim ke email operator",
+    "views": "Kunjungan situs",
+    "viewsPeriod": "30 hari terakhir, dihitung per halaman dan hari tanpa cookie atau alamat IP.",
+    "totalViews": "{count, plural, =0 {Belum ada kunjungan} other {# kunjungan}}",
+    "perDay": "Kunjungan per hari",
+    "day": "Hari",
+    "count": "Kunjungan",
+    "topPages": "Halaman teratas",
+    "page": "Halaman",
+    "topReferrers": "Situs perujuk teratas",
+    "referrer": "Situs",
+    "noReferrers": "Belum ada situs perujuk."
+  }
+}
