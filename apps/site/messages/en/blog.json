@@ -3,6 +3,30 @@
     "meta": {
       "title": "Blog",
       "description": "Notes on running a field service business and on how FieldOps is built."
-    }
+    },
+    "eyebrow": "Blog",
+    "title": "Notes from the field",
+    "lead": "Practical guides for running a field service team, and notes on how FieldOps is built.",
+    "listLabel": "Articles",
+    "readingTime": "{minutes} min read",
+    "rss": "RSS feed"
+  },
+  "post": {
+    "byline": "By {author}",
+    "readingTime": "{minutes} min read",
+    "newer": "Newer article",
+    "older": "Older article",
+    "allArticles": "All articles",
+    "cta": {
+      "title": "See it in the live demo",
+      "lead": "Sign in as an owner, dispatcher or technician. The data is fictional and resets every night.",
+      "demo": "Try the live demo",
+      "book": "Book a demo"
+    },
+    "navLabel": "More articles"
+  },
+  "rss": {
+    "title": "FieldOps blog",
+    "description": "Practical guides for field service teams and notes on how FieldOps is built."
   }
 }

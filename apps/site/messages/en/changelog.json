@@ -2,5 +2,13 @@
   "meta": {
     "title": "Changelog",
     "description": "Every FieldOps release: what changed and when."
-  }
+  },
+  "eyebrow": "Changelog",
+  "title": "What's new in FieldOps",
+  "lead": "Every release of the FieldOps app, newest first: what changed and when it went live.",
+  "englishOnly": "Release notes are written in English.",
+  "latest": "Latest",
+  "versionsLabel": "Versions",
+  "released": "Released {date}",
+  "githubRelease": "Release {version} on GitHub"
 }

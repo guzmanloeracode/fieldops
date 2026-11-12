@@ -1,0 +1,119 @@
+Double-booking rarely comes from carelessness. It comes from information living in different places: the office
+calendar says one thing, a group chat says another, and the technician remembers a third. Each person makes a sensible
+decision with what they can see, and two customers end up expecting the same person at ten o'clock.
+
+The fix isn't a stricter dispatcher. It's one place where every assignment lives, and checks that run every time
+someone changes it. This article covers what those checks should be and how to handle the cases where breaking them is
+the right call.
+
+## One board, one source of truth
+
+A dispatch board gives every technician a lane and every visit a block sized by its duration, so a busy day looks
+busy and a gap looks like a gap. Jobs that still need a slot wait in a queue beside the lanes.
+
+In FieldOps the queue lists up to 50 unscheduled jobs, urgent ones first and then the oldest, so the job that has
+waited longest isn't buried under today's calls. Times snap to 15 minutes, which keeps the board readable and matches
+how most teams quote visit windows. The day view runs from early morning to evening and shades off-hours, days off
+and time off; the week view shows each technician's days side by side, and dropping a job onto a day picks the first
+free 15-minute slot after that technician's day starts.
+
+<Shot
+  name="schedule"
+  alt="The FieldOps dispatch board with a lane per technician and the unscheduled queue at the side"
+/>
+
+## The four conflicts worth checking
+
+Most scheduling mistakes fall into four kinds. FieldOps checks all four every time a job is assigned or moved, whether
+that happens by dragging on the board, with the keyboard, in bulk or through the API.
+
+### 1. Overlap
+
+The technician already has a visit at that time. Completed and canceled jobs don't count: a visit that finished early
+shouldn't block the next one.
+
+### 2. Outside working hours
+
+The visit doesn't fit the technician's working day. FieldOps treats a visit as inside working hours when it fits one
+working window on the local date it starts; a visit that runs past midnight is always outside. A member with their own
+hours (a part-timer, say) uses those instead of the business hours. If no hours are set anywhere, nothing is
+restricted.
+
+### 3. Time off
+
+The technician is on leave that day. It sounds obvious, but leave is the information most often kept somewhere else,
+in a spreadsheet or a message to the owner. Putting it on the board is what makes the check possible.
+
+### 4. Missing skills
+
+The job needs a skill the technician doesn't have: a refrigerant certification, gas work, a ladder over a certain
+height. FieldOps compares the job's required skills with the technician's, ignoring capitalization, and checks it even
+when the job has no time yet, so you find out before you look for a slot.
+
+## Warnings, not walls
+
+Real days need exceptions. A technician agrees to stay late; a junior goes along with a certified lead; a customer is
+happy with an early start. If the software simply refuses, people work around it, and the board stops being the
+truth.
+
+That's why FieldOps treats all four conflicts as warnings. The dispatcher sees what's wrong and who it affects, and
+can go ahead with a reason. The reason and the conflicts it overrode are recorded on the job's assignment, so a
+week later nobody has to guess why Budi had two visits at once. The API behaves the same way: without a reason it
+answers with the list of conflicts, with one it saves the assignment.
+
+<Callout title="A useful habit">
+  Read the override reasons once a week. If the same one keeps coming up ("Siti covers Fridays now"), the
+  working hours or skills on the board are out of date. Fix the data and the warning goes away for good.
+</Callout>
+
+## Leave room for the road
+
+FieldOps doesn't add travel time between visits for you: the board shows the work, and the gaps are yours to plan.
+Two habits help.
+
+- **Build travel into the plan, not into hope.** Leave a slot between visits across town, or book the visit window a
+  little longer than the work itself.
+- **Look at the map.** The map view shows the day's jobs colored by status and can be filtered by technician, which
+  makes a zig-zag route easy to spot before anyone drives it.
+
+Over time, the numbers help too. When a technician taps _En route_, FieldOps starts a travel clock, and _Start_ starts
+the work clock. Those time entries show how long travel really takes in your area, which is a better guide for
+buffers than a guess.
+
+## Keep everyone looking at the same board
+
+Two dispatchers looking at two slightly old copies of the board is double-booking waiting to happen. The FieldOps board
+updates live: when someone else assigns, moves or cancels a job, or adds time off, it appears on your screen within
+seconds without reloading. A refresh waits while you're in the middle of a drag or a save, so your own change is never
+pulled out from under you.
+
+The checks themselves run on the server, not in the browser, so even two people dropping a job into the same slot at
+the same moment get a warning on the second save.
+
+## Let the technician see the result
+
+Dispatch isn't finished when the board looks right; it's finished when the technician knows. In FieldOps, technicians
+are notified when they're assigned a job or when a scheduled visit moves, and their _My day_ page lists the day's
+visits in order with directions and one-tap _En route_ and _Start_.
+
+<Shot
+  name="technician-my-day"
+  alt="A technician's My day page on a phone, with the next visit and its actions at the top"
+/>
+
+## Everything with a keyboard
+
+Drag and drop is quick with a mouse, but not everyone uses one. Every action on the FieldOps board has a keyboard
+equivalent: Space picks a job up, the arrow keys move it by 15 minutes or one lane, Enter or Space drops it, Escape
+cancels, and moves are announced to screen readers.
+
+## A short checklist
+
+1. Keep every assignment, working hours, time off and skills on the board, not in side channels.
+2. Check overlap, working hours, time off and skills on every change.
+3. Allow overrides, but always with a written reason, and review the reasons weekly.
+4. Plan travel deliberately and use real travel times to size the gaps.
+5. Make sure everyone, technicians included, sees changes as they happen.
+
+The [live demo](https://fieldops.tinggalpake.com) has a full board of fictional jobs. Sign in as the dispatcher and try
+dropping a job onto a technician who's on leave.

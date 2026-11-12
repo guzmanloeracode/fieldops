@@ -2,5 +2,13 @@
   "meta": {
     "title": "Catatan rilis",
     "description": "Setiap rilis FieldOps: apa yang berubah dan kapan."
-  }
+  },
+  "eyebrow": "Catatan rilis",
+  "title": "Yang baru di FieldOps",
+  "lead": "Setiap rilis aplikasi FieldOps, dari yang terbaru: apa yang berubah dan kapan mulai berlaku.",
+  "englishOnly": "Catatan rilis ditulis dalam bahasa Inggris.",
+  "latest": "Terbaru",
+  "versionsLabel": "Versi",
+  "released": "Dirilis {date}",
+  "githubRelease": "Rilis {version} di GitHub"
 }

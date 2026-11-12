@@ -1,0 +1,118 @@
+SLA adalah janji yang punya jam hitung. Kontrak besar menuliskan janji itu di lampiran; tim servis kecil biasanya
+mengucapkannya lewat telepon: "nanti kami hubungi lagi hari ini", "Jumat sudah beres". Janjinya sama saja. Yang
+berbeda hanyalah apakah ada orang yang bisa melihat, sebelum terlambat, bahwa janji itu hampir dilanggar.
+
+Artikel ini membahas cara menetapkan target yang benar-benar sanggup dipenuhi tim berisi lima sampai lima belas orang,
+dan detail-detail yang menentukan apakah SLA membantu dispatcher Anda atau hanya menghasilkan deretan label merah.
+
+## Dua jam hitung, bukan satu
+
+Pelanggan peduli pada dua momen yang berbeda, jadi sebaiknya keduanya diukur terpisah.
+
+- **Respons** adalah saat Anda berkomitmen: teknisi dan waktunya sudah ditentukan. Pelanggan tidak lagi bertanya-tanya
+  apakah keluhannya didengar. Di FieldOps, target respons terpenuhi saat pekerjaan pertama kali dijadwalkan dengan
+  seorang teknisi.
+- **Penyelesaian** adalah saat pekerjaannya selesai. Di FieldOps, itu terjadi ketika pekerjaan ditandai selesai.
+
+Memisahkan keduanya memperlihatkan bagian mana dari operasi Anda yang lambat. Tim yang cepat merespons tetapi lambat
+menyelesaikan biasanya punya masalah suku cadang atau keahlian; tim yang cepat menyelesaikan setelah mulai, tetapi
+lambat merespons, biasanya punya masalah dalam memilah permintaan. Satu angka gabungan menyembunyikan keduanya.
+
+## Mulai dari prioritas, bukan dari pelanggan
+
+Godaannya adalah memberi setiap pelanggan penting target sendiri. Tahan dulu sampai benar-benar perlu. Beberapa
+tingkat prioritas, masing-masing dengan target respons dan penyelesaian, sudah cukup untuk kebanyakan tim kecil dan
+mudah diterapkan dispatcher saat menerima telepon.
+
+FieldOps memulai setiap organisasi dengan nilai bawaan berikut, dihitung dalam waktu kalender:
+
+- **Mendesak:** respons dalam 2 jam, selesai dalam 1 hari
+- **Tinggi:** 8 jam dan 3 hari
+- **Normal:** 1 hari dan 7 hari
+- **Rendah:** 3 hari dan 14 hari
+
+Anggap ini titik awal, bukan patokan industri. Nilai ini ada supaya tim baru punya sesuatu yang masuk akal sejak hari
+pertama. Angka yang tepat adalah angka yang biasanya bisa dipenuhi tim Anda dengan orang dan stok yang ada sekarang.
+Target yang terlewati setiap minggu lama-lama tidak berarti apa-apa; lebih baik mulai agak longgar lalu diperketat
+daripada membiasakan semua orang mengabaikan peringatan.
+
+Satu aturan layak ditegakkan: target respons harus lebih pendek daripada target penyelesaian. FieldOps tidak akan
+menyimpan kebijakan yang melanggarnya.
+
+<Shot
+  name="sla-policies"
+  alt="Halaman kebijakan SLA di FieldOps, dengan target respons dan penyelesaian untuk setiap prioritas"
+/>
+
+## Waktu kalender atau jam operasional
+
+Jam yang dipakai untuk menghitung sama pentingnya dengan angkanya.
+
+**Waktu kalender** terus berjalan di malam hari dan akhir pekan. Cocok untuk keadaan darurat, ketika pelanggan memang
+berharap ada yang datang pukul 02.00, dan untuk tim yang menawarkan layanan seperti itu.
+
+**Jam operasional** hanya menghitung waktu saat Anda buka. FieldOps menghitung menit kerja dalam zona waktu
+organisasi, memakai jam operasional di pengaturan organisasi. Ada satu detail yang sering mengejutkan: dengan jam
+operasional, target "1 hari" berarti 24 jam operasional, bukan "paling lambat akhir hari kerja berikutnya". Kalau Anda
+buka delapan jam sehari, itu sama dengan tiga hari kerja. Kalau yang Anda maksud satu hari kerja, isi 8 jam.
+
+Jika organisasi belum mengatur jam operasional, target berbasis jam operasional kembali memakai waktu kalender,
+sehingga tidak ada yang diam-diam dihitung nol.
+
+Pengaturan yang umum adalah pekerjaan mendesak dalam waktu kalender dan sisanya dalam jam operasional. Itu sesuai
+harapan kebanyakan pelanggan: pipa bocor tidak bisa menunggu Senin, pintu yang berderit bisa.
+
+## Jeda jam hitung hanya karena pelanggan
+
+Kadang pekerjaan tidak bisa dilanjutkan, dan pertanyaannya: itu masalah siapa?
+
+Kalau Anda sedang menunggu **pelanggan** (menyetujui penawaran, memilih unit pengganti, atau memastikan apa yang
+mereka mau), wajar jika jam penyelesaian dihentikan. Kalau Anda menunggu **suku cadang**, subkontraktor, atau teknisi
+yang kosong, itu urusan operasional Anda, dan jamnya harus tetap berjalan, karena justru keterlambatan itulah yang
+dirasakan pelanggan.
+
+FieldOps mengikuti aturan itu. Menunda pekerjaan dengan alasan _menunggu pelanggan_ menjeda jam penyelesaiannya;
+alasan lain (menunggu suku cadang, menunggu akses, dan lainnya) tidak. Target respons tidak pernah dijeda: berkomitmen
+pada kunjungan tidak membutuhkan pelanggan. Saat pekerjaan keluar dari status ditunda, entah dilanjutkan, dijadwalkan
+ulang, atau dibatalkan, jedanya berakhir dan tenggat penyelesaian bergeser sepanjang waktu jeda, diukur dengan jam
+hitung kebijakan itu sendiri. Riwayat pekerjaan mencatat jeda, lamanya, dan tenggat yang baru, sehingga siapa pun yang
+meninjau pekerjaan yang terlambat bisa melihat mengapa tanggalnya bergeser.
+
+<Callout title="Jaga agar jeda tetap jujur">
+  Jeda yang bisa dimulai siapa saja dengan alasan apa saja mengubah SLA menjadi formalitas. Kaitkan dengan
+  alasan yang bisa Anda jelaskan kepada pelanggan, dan tampilkan di halaman pekerjaan.
+</Callout>
+
+## Beri peringatan sebelum terlewati, sekali saja
+
+Peringatan "terlewati" memberi tahu apa yang sudah terlanjur salah. Peringatan yang berguna datang lebih awal.
+
+FieldOps menandai target sebagai **berisiko** ketika 75% jangka waktunya sudah terpakai, dan menyimpan momen itu di
+pekerjaan, sehingga daftar pekerjaan dan dasbor bisa menampilkannya. Sebuah pemantau berjalan setiap lima menit dan
+mengirim setiap peringatan satu kali per pekerjaan dan target: _berisiko_ ke dispatcher (atau ke pemilik dan admin jika
+tim tidak punya dispatcher), _terlewati_ ke dispatcher dan pemilik. Mengirim setiap peringatan hanya sekali lebih
+penting daripada kedengarannya. Notifikasi yang berulang setiap beberapa menit akan dibisukan dalam sehari, lalu
+peringatan yang benar-benar penting ikut terlewat.
+
+## Ukur apa yang terjadi
+
+Saat pekerjaan dijadwalkan, target respons ditentukan hasilnya: terpenuhi, atau terlewati jika terlambat. Saat
+pekerjaan selesai, target penyelesaian ditentukan dengan cara yang sama. Membuka kembali pekerjaan yang sudah selesai
+memulai ulang target penyelesaiannya; membatalkan pekerjaan menghapus keduanya, karena tidak ada lagi yang dijanjikan.
+
+Hasilnya adalah angka kepatuhan yang bisa dipercaya, di dasbor dan di ringkasan harian untuk pemilik. Lihat angka itu
+setiap minggu, bukan setiap jam. Kalau satu prioritas terus-menerus terlewati, berarti targetnya atau jumlah orangnya
+yang keliru, dan datanya menunjukkan yang mana sebelum pelanggan yang kesal melakukannya.
+
+## Daftar periksa singkat
+
+1. Pakai tiga atau empat prioritas, masing-masing dengan target respons dan penyelesaian.
+2. Pilih waktu kalender untuk keadaan darurat sungguhan dan jam operasional untuk sisanya, dan ingat bahwa "hari"
+   dalam jam operasional berarti 24 jam operasional.
+3. Jeda jam penyelesaian hanya saat menunggu pelanggan, dengan alasannya tercatat di pekerjaan.
+4. Kirim peringatan pada 75% jangka waktu, sekali, kepada orang yang bisa bertindak.
+5. Tinjau kepatuhan setiap minggu dan sesuaikan target dengan kemampuan tim.
+
+Semua ini bisa Anda lihat di [demo langsung](https://fieldops.tinggalpake.com): masuk sebagai pemilik, buka
+**Pengaturan → Kebijakan SLA**, lalu saring daftar pekerjaan menurut status SLA. Data demo bersifat fiktif dan diatur
+ulang setiap malam, jadi silakan ubah apa saja.

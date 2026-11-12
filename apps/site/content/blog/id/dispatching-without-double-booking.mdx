@@ -1,0 +1,126 @@
+Jadwal ganda jarang terjadi karena kecerobohan. Penyebabnya adalah informasi yang tersebar di banyak tempat: kalender
+kantor bilang satu hal, grup chat bilang hal lain, dan teknisi mengingat hal ketiga. Setiap orang mengambil keputusan
+yang masuk akal berdasarkan apa yang ia lihat, dan akhirnya dua pelanggan sama-sama menunggu orang yang sama pukul
+10.00.
+
+Solusinya bukan dispatcher yang lebih galak, melainkan satu tempat untuk semua penugasan, dan pemeriksaan yang
+berjalan setiap kali ada yang mengubahnya. Artikel ini membahas pemeriksaan apa saja yang perlu ada, dan cara
+menangani kasus ketika melanggarnya justru keputusan yang tepat.
+
+## Satu papan, satu sumber kebenaran
+
+Papan jadwal memberi setiap teknisi satu jalur dan setiap kunjungan satu blok seukuran durasinya, sehingga hari yang
+padat terlihat padat dan waktu kosong terlihat kosong. Pekerjaan yang belum mendapat jadwal menunggu di antrean di
+samping jalur.
+
+Di FieldOps, antrean menampilkan hingga 50 pekerjaan yang belum dijadwalkan, yang mendesak lebih dulu lalu yang paling
+lama menunggu, supaya pekerjaan yang sudah lama antre tidak tenggelam di bawah telepon hari ini. Waktu menyesuaikan
+ke kelipatan 15 menit, sehingga papan tetap mudah dibaca dan cocok dengan cara kebanyakan tim menyebut waktu
+kunjungan. Tampilan harian berjalan dari pagi sampai malam dan mengarsir di luar jam kerja, hari libur, dan cuti;
+tampilan mingguan menjajarkan hari-hari setiap teknisi, dan menaruh pekerjaan di satu hari akan memilih slot 15 menit
+pertama yang kosong setelah hari kerja teknisi itu dimulai.
+
+<Shot
+  name="schedule"
+  alt="Papan jadwal FieldOps dengan satu jalur per teknisi dan antrean pekerjaan yang belum dijadwalkan di samping"
+/>
+
+## Empat bentrok jadwal yang perlu diperiksa
+
+Kebanyakan kesalahan penjadwalan masuk ke salah satu dari empat jenis. FieldOps memeriksa keempatnya setiap kali
+pekerjaan ditugaskan atau dipindah, baik lewat seret di papan, papan ketik, aksi massal, maupun API.
+
+### 1. Tumpang tindih
+
+Teknisi sudah punya kunjungan di jam yang sama. Pekerjaan yang sudah selesai atau dibatalkan tidak dihitung: kunjungan
+yang selesai lebih cepat tidak boleh menghalangi kunjungan berikutnya.
+
+### 2. Di luar jam kerja
+
+Kunjungan tidak muat di hari kerja teknisi. FieldOps menganggap kunjungan berada di dalam jam kerja jika muat di satu
+rentang jam kerja pada tanggal lokal saat kunjungan dimulai; kunjungan yang melewati tengah malam selalu dianggap di
+luar. Anggota yang punya jam kerja sendiri (misalnya pekerja paruh waktu) memakai jam itu, bukan jam operasional.
+Kalau jam kerja belum diatur di mana pun, tidak ada batasan.
+
+### 3. Cuti
+
+Teknisi sedang cuti hari itu. Terdengar sepele, tetapi cuti adalah informasi yang paling sering disimpan di tempat
+lain, di spreadsheet atau di pesan kepada pemilik. Memasukkannya ke papan jadwal itulah yang membuat pemeriksaan ini
+mungkin dilakukan.
+
+### 4. Keahlian yang kurang
+
+Pekerjaan membutuhkan keahlian yang tidak dimiliki teknisi: sertifikasi refrigeran, pekerjaan gas, tangga di atas
+ketinggian tertentu. FieldOps membandingkan keahlian yang dibutuhkan pekerjaan dengan keahlian teknisi, tanpa
+membedakan huruf besar dan kecil, dan memeriksanya bahkan saat pekerjaan belum punya jadwal, sehingga Anda tahu lebih
+dulu sebelum mencari slot.
+
+## Peringatan, bukan tembok
+
+Hari kerja yang nyata butuh pengecualian. Seorang teknisi bersedia lembur; teknisi junior ikut bersama teknisi utama
+yang bersertifikat; pelanggan senang kalau datang lebih pagi. Kalau software menolak begitu saja, orang akan mencari
+jalan memutar, dan papan jadwal berhenti mencerminkan kenyataan.
+
+Karena itu FieldOps memperlakukan keempat bentrok sebagai peringatan. Dispatcher melihat apa yang salah dan siapa
+yang terdampak, lalu bisa melanjutkan dengan alasan. Alasan itu, beserta bentrok yang diabaikan, dicatat pada
+penugasan pekerjaan, sehingga seminggu kemudian tidak ada yang perlu menebak mengapa Budi punya dua kunjungan
+sekaligus. API berperilaku sama: tanpa alasan, API menjawab dengan daftar bentrok; dengan alasan, penugasan disimpan.
+
+<Callout title="Kebiasaan yang berguna">
+  Baca alasan-alasan pengabaian seminggu sekali. Kalau alasan yang sama terus muncul ("Siti sekarang pegang
+  hari Jumat"), berarti jam kerja atau keahlian di papan sudah usang. Perbaiki datanya, dan peringatan itu
+  hilang untuk seterusnya.
+</Callout>
+
+## Sisakan waktu untuk perjalanan
+
+FieldOps tidak menambahkan waktu perjalanan di antara kunjungan secara otomatis: papan menampilkan pekerjaannya, dan
+jedanya Anda yang merencanakan. Dua kebiasaan membantu.
+
+- **Masukkan perjalanan ke rencana, jangan berharap.** Sisakan slot di antara kunjungan yang berjauhan, atau pesan
+  waktu kunjungan sedikit lebih panjang daripada pekerjaannya.
+- **Lihat peta.** Tampilan peta menunjukkan pekerjaan hari itu dengan warna sesuai status dan bisa disaring per
+  teknisi, sehingga rute yang zig-zag mudah terlihat sebelum ada yang menempuhnya.
+
+Lama-lama, angkanya juga membantu. Saat teknisi mengetuk _Berangkat_, FieldOps memulai jam perjalanan, dan _Mulai_
+memulai jam kerja. Catatan waktu itu menunjukkan berapa lama perjalanan sebenarnya di wilayah Anda, panduan yang
+lebih baik untuk menentukan jeda daripada tebakan.
+
+## Pastikan semua orang melihat papan yang sama
+
+Dua dispatcher yang melihat dua salinan papan yang sedikit usang adalah jadwal ganda yang tinggal menunggu waktu.
+Papan jadwal FieldOps diperbarui langsung: saat orang lain menugaskan, memindahkan, atau membatalkan pekerjaan, atau
+menambahkan cuti, perubahannya muncul di layar Anda dalam hitungan detik tanpa memuat ulang. Pembaruan menunggu
+selama Anda sedang menyeret atau menyimpan, sehingga perubahan Anda sendiri tidak pernah tertimpa.
+
+Pemeriksaan bentroknya sendiri berjalan di server, bukan di browser, jadi dua orang yang menaruh pekerjaan di slot
+yang sama pada saat bersamaan tetap mendapat peringatan saat penyimpanan kedua.
+
+## Biarkan teknisi melihat hasilnya
+
+Penugasan belum selesai saat papan terlihat rapi; penugasan selesai saat teknisinya tahu. Di FieldOps, teknisi
+mendapat notifikasi saat ditugaskan ke pekerjaan atau saat kunjungan yang sudah dijadwalkan berpindah waktu, dan
+halaman _Jadwal saya_ mereka menampilkan kunjungan hari itu secara berurutan, lengkap dengan petunjuk arah serta
+tombol _Berangkat_ dan _Mulai_ sekali ketuk.
+
+<Shot
+  name="technician-my-day"
+  alt="Halaman Jadwal saya milik teknisi di ponsel, dengan kunjungan berikutnya dan tombol aksinya di bagian atas"
+/>
+
+## Semuanya bisa dengan papan ketik
+
+Seret dan lepas memang cepat dengan mouse, tetapi tidak semua orang memakainya. Setiap aksi di papan jadwal FieldOps
+punya padanan papan ketik: Spasi mengambil pekerjaan, tombol panah memindahkannya 15 menit atau satu jalur, Enter
+atau Spasi menaruhnya, Escape membatalkan, dan setiap perpindahan dibacakan untuk pembaca layar.
+
+## Daftar periksa singkat
+
+1. Simpan semua penugasan, jam kerja, cuti, dan keahlian di papan jadwal, bukan di saluran samping.
+2. Periksa tumpang tindih, jam kerja, cuti, dan keahlian di setiap perubahan.
+3. Izinkan pengabaian, tetapi selalu dengan alasan tertulis, dan tinjau alasannya setiap minggu.
+4. Rencanakan perjalanan dengan sengaja dan pakai waktu tempuh nyata untuk menentukan jeda.
+5. Pastikan semua orang, termasuk teknisi, melihat perubahan saat itu juga.
+
+[Demo langsung](https://fieldops.tinggalpake.com) punya papan jadwal penuh berisi pekerjaan fiktif. Masuk sebagai
+dispatcher dan coba taruh pekerjaan pada teknisi yang sedang cuti.

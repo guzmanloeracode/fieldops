@@ -3,6 +3,30 @@
     "meta": {
       "title": "Blog",
       "description": "Catatan tentang menjalankan bisnis layanan lapangan dan cara FieldOps dibangun."
-    }
+    },
+    "eyebrow": "Blog",
+    "title": "Catatan dari lapangan",
+    "lead": "Panduan praktis menjalankan tim layanan lapangan, dan catatan tentang cara FieldOps dibangun.",
+    "listLabel": "Artikel",
+    "readingTime": "{minutes} menit baca",
+    "rss": "Feed RSS"
+  },
+  "post": {
+    "byline": "Oleh {author}",
+    "readingTime": "{minutes} menit baca",
+    "newer": "Artikel lebih baru",
+    "older": "Artikel sebelumnya",
+    "allArticles": "Semua artikel",
+    "cta": {
+      "title": "Lihat langsung di demo",
+      "lead": "Masuk sebagai pemilik, dispatcher, atau teknisi. Datanya fiktif dan diatur ulang setiap malam.",
+      "demo": "Coba demo langsung",
+      "book": "Jadwalkan demo"
+    },
+    "navLabel": "Artikel lainnya"
+  },
+  "rss": {
+    "title": "Blog FieldOps",
+    "description": "Panduan praktis untuk tim layanan lapangan dan catatan tentang cara FieldOps dibangun."
   }
 }

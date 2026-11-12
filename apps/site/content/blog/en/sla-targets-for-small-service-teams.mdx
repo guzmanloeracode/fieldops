@@ -1,0 +1,116 @@
+An SLA is a promise with a clock attached. Large contracts spell those promises out in appendices; a small service
+team usually makes them on the phone: "someone will call you back today", "we'll have it fixed by Friday". The
+promise is the same either way. What changes is whether anyone can see, before it's too late, that it's about to be
+broken.
+
+This article walks through how to set targets a five- or fifteen-person team can actually keep, and the details that
+decide whether an SLA helps your dispatcher or just produces red badges.
+
+## Two clocks, not one
+
+Customers care about two different moments, so it pays to measure them separately.
+
+- **Response** is the moment you commit: a technician and a time are on the job. The customer stops wondering
+  whether anyone heard them. In FieldOps the response target is met when the job is first scheduled with a
+  technician.
+- **Resolution** is the moment the work is done. In FieldOps that's when the job is completed.
+
+Keeping the two apart tells you which part of your operation is slow. A team that responds quickly but resolves late
+usually has a parts or skills problem; a team that resolves quickly once it gets going, but responds late, usually has
+a triage problem. One combined number hides both.
+
+## Start from priorities, not from customers
+
+It's tempting to give every important customer their own target. Resist it until you need it. A handful of
+priorities, each with a response and a resolution target, covers most small teams and is easy for a dispatcher to
+apply on the phone.
+
+FieldOps starts every organization with these defaults, counted in calendar time:
+
+- **Urgent:** respond within 2 hours, resolve within 1 day
+- **High:** 8 hours and 3 days
+- **Normal:** 1 day and 7 days
+- **Low:** 3 days and 14 days
+
+Treat these as a starting point, not a benchmark. They're there so a new team has something sensible on day one. The
+right numbers are the ones your team meets most of the time with its current people and stock. A target you miss
+every week stops meaning anything; it's better to start a little loose and tighten later than to train everyone to
+ignore the alerts.
+
+One rule is worth enforcing: the response target has to be shorter than the resolution target. FieldOps won't save a
+policy that breaks it.
+
+<Shot
+  name="sla-policies"
+  alt="The SLA policies page in FieldOps, with a response and a resolution target per priority"
+/>
+
+## Calendar time or business hours
+
+The clock you count in matters as much as the number.
+
+**Calendar time** keeps running at night and over the weekend. It suits emergencies, where the customer really does
+expect someone at 2 a.m., and teams that offer that service.
+
+**Business hours** only count the time you're open. FieldOps counts business minutes in the organization's time zone,
+using the hours set in the organization's settings. There's one detail that surprises people: with business hours, a
+target of "1 day" means 24 business hours, not "by the end of the next working day". If you're open eight hours a
+day, that's three working days. When you mean one working day, enter 8 hours.
+
+If an organization hasn't set business hours yet, business-hours targets fall back to calendar time, so nothing is
+silently counted as zero.
+
+A common setup is urgent jobs in calendar time and everything else in business hours. That matches what most
+customers expect: a burst pipe can't wait for Monday; a squeaky door can.
+
+## Pause the clock only for the customer
+
+Sometimes the work can't go on, and the question is whose problem that is.
+
+If you're waiting for the **customer** (to approve a quote, choose a replacement unit or confirm what they want),
+it's fair to stop the resolution clock. If you're waiting for **parts**, a subcontractor or a free technician, that's your
+operation, and the clock should keep running, because that's exactly the delay your customer feels.
+
+FieldOps follows that rule. Putting a job on hold with the reason _waiting for the customer_ pauses its resolution
+clock; the other reasons (waiting for parts, waiting for access and other) don't. The response target never pauses: committing to a visit doesn't need the customer. When the
+job leaves the hold, by resuming, rescheduling or being canceled, the pause ends and the resolution deadline moves by
+the time it was paused, measured in the policy's own clock. The job's timeline records the pause, its length and the
+new deadline, so anyone reviewing a late job later can see why the date moved.
+
+<Callout title="Keep pauses honest">
+  A pause that anyone can start for any reason turns an SLA into a formality. Tie it to a reason you could
+  explain to the customer, and make it visible on the job.
+</Callout>
+
+## Warn before the breach, once
+
+A breach alert tells you what already went wrong. The useful alert comes earlier.
+
+FieldOps marks a target **at risk** when 75% of its window is used, and stores that moment on the job, so the jobs
+list and the dashboard can show it. A monitor runs every five minutes and raises each alert once per job and target:
+_at risk_ goes to dispatchers (or owners and admins when the team has no dispatcher), _breached_ goes to dispatchers
+and owners. Sending each alert once matters more than it sounds. A notification that repeats every few minutes is
+muted within a day, and then the one that matters is missed too.
+
+## Measure what happened
+
+When the job is scheduled, the response target is settled: met, or breached if it was late. When it's completed, the
+resolution target is settled the same way. Reopening a completed job starts its resolution target again; canceling a
+job clears both, because there's nothing left to promise.
+
+That gives you a compliance figure you can trust, on the dashboard and in the owner's daily digest. Look at it weekly,
+not hourly. If a priority is breached again and again, the target or the staffing is wrong, and the data shows which
+one before an angry customer does.
+
+## A short checklist
+
+1. Use three or four priorities, each with a response and a resolution target.
+2. Pick calendar time for true emergencies and business hours for the rest, and remember that a business-hours "day"
+   is 24 business hours.
+3. Pause the resolution clock only while you wait on the customer, with the reason on the job.
+4. Alert at 75% of the window, once, to the people who can act on it.
+5. Review compliance weekly and adjust targets to what the team can keep.
+
+You can see all of this in the [live demo](https://fieldops.tinggalpake.com): sign in as the owner and open
+**Settings → SLA policies**, then filter the jobs list by SLA state. The demo's data is fictional and resets every
+night, so change whatever you like.

@@ -1,0 +1,117 @@
+When a job is completed in FieldOps, other systems may want to know: an accounting tool, a customer's own dashboard,
+an automation that sends a thank-you message. Webhooks are how they find out. Sending one sounds simple: save the
+change, then post a message to a URL. This article explains why FieldOps doesn't do it that way, and what it does
+instead.
+
+## The problem with "save, then send"
+
+A web request that updates the database and then calls another service is doing two writes to two systems that don't
+share a transaction. Each order goes wrong in its own way:
+
+- **Save, then send.** The database commit succeeds, then the process crashes, times out or is redeployed before the
+  webhook goes out. The job is completed, but nobody downstream ever hears about it. That's a _lost_ event.
+- **Send, then save.** The webhook goes out, then the database rolls back because of a constraint or a conflict. A
+  receiver now believes a job was completed that never was. That's a _phantom_ event.
+
+Retrying inside the request doesn't fix either case; it only makes the request slower while the window stays open.
+This is the dual-write problem, and the usual answer is the
+[transactional outbox pattern](https://microservices.io/patterns/data/transactional-outbox.html).
+
+## Write the event in the same transaction
+
+Instead of calling anyone, the change writes a row describing the event into an outbox table, in the same database
+transaction as the change itself. Either both commit or neither does. A separate worker reads the outbox and does the
+sending, at its own pace, with as many retries as it needs.
+
+FieldOps has used this for email since its first release ([ADR 008](https://github.com/guzmanloeracode/fieldops/blob/main/docs/adr/008-transactional-outbox.md)):
+a notification email is a row in `email_outbox`, written alongside the change that caused it. Release 0.5 added
+`outbox_event` for webhooks ([ADR 022](https://github.com/guzmanloeracode/fieldops/blob/main/docs/adr/022-webhooks-through-relay.md)).
+
+## Let the database write the events
+
+Writing outbox rows by hand in every service has its own failure mode: someone adds a new way to change a job, say an
+importer or a new API route, and forgets the event. So in FieldOps, database triggers write `outbox_event` rows, the
+same way they write the audit log. An event exists exactly when its change committed, whichever path made it: the
+web app, the API, the worker or the customer portal.
+
+The triggers only write for organizations that have turned webhooks on, so turning them off costs one indexed lookup
+per change. They never fire for bulk work that isn't a user action, such as seeding the demo. And the role the web
+app connects with can read its organization's outbox but can't write to it.
+
+## Keep events thin
+
+An event says what happened and to which record (`job.completed`, the job's ID, number, status, customer and
+schedule) and not much more. A receiver that needs the full job asks for it through the API with its own key.
+
+That keeps payloads small and stable, and it means private details such as notes, contacts or prices beyond totals
+never leave FieldOps unless a key whose role allows it asks for them.
+
+## Publish with leases and an idempotency key
+
+The worker claims due rows with `SELECT … FOR UPDATE SKIP LOCKED` (see the
+[PostgreSQL documentation](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)), so several
+workers can share the outbox without taking the same row. A claimed row gets a five-minute lease; if the worker dies
+mid-send, the lease runs out and another worker picks the row up.
+
+Each row is posted outside any database transaction, with the row's ID as the `Idempotency-Key` header. That matters
+because the worker can't always tell whether a request that timed out was received. Sending the same key again is
+safe: the receiving service recognizes it and returns the original answer instead of creating a second event.
+
+When a post fails, the row waits 30 seconds, then twice as long each time, up to an hour, and is marked failed after
+12 attempts, about six hours. Sent rows are kept for seven days and failed ones for thirty, so the delivery log can
+always name each event.
+
+## Hand delivery to Relay
+
+Getting events out of FieldOps reliably is only half the story; the other half is delivering them to the
+customer's endpoint, which may be slow, down or misconfigured. That part runs in
+[Relay](https://github.com/guzmanloeracode/relay), an event delivery service written in Go that FieldOps sends its
+events to. Relay:
+
+- signs every delivery with [Standard Webhooks](https://www.standardwebhooks.com/) headers (`webhook-id`,
+  `webhook-timestamp` and `webhook-signature`), so receivers can verify them with an existing library, and rotates
+  secrets with a 24-hour overlap;
+- retries failed deliveries up to eight times over about 23 hours, with growing, jittered waits, and honors
+  `Retry-After`;
+- moves deliveries that run out of attempts to a dead-letter queue, from which they can be sent again by hand;
+- turns off an endpoint after a day of failures, or at once when it answers `410 Gone`;
+- refuses private and reserved network addresses when an endpoint is saved and again on every connection.
+
+<Shot
+  name="webhooks"
+  alt="The FieldOps webhook settings with endpoints, subscribed events and the delivery log"
+/>
+
+## What a receiver should do
+
+Every delivery may arrive more than once; that's the price of never losing one. A well-behaved receiver:
+
+1. verifies the signature and rejects timestamps that are too old;
+2. records the `webhook-id` and ignores one it has already processed;
+3. answers with a 2xx status quickly and does slow work afterwards;
+4. fetches the full record from the API when it needs more than the event carries.
+
+In code, the core of it is short:
+
+```ts
+const event = webhook.verify(rawBody, headers); // throws on a bad signature or an old timestamp
+if (await seen(event.id)) return new Response(null, { status: 204 });
+await queue.push(event); // process later; answer now
+await remember(event.id);
+return new Response(null, { status: 204 });
+```
+
+## The trade-offs
+
+Nothing here is free. FieldOps depends on Relay for its webhook settings and delivery log; when Relay can't be
+reached, the settings page says so and events wait in the outbox until it's back. Events from before an organization
+turned webhooks on are never sent. And at-least-once delivery pushes deduplication onto receivers.
+
+We also publish what we measured, including what fell short. Relay was load-tested at 500 events a second on two shared CPU
+cores, delivering every event exactly once with nothing left queued. Its tail latency target was not met on that
+shared server, and the [load test report](https://github.com/guzmanloeracode/relay/blob/main/docs/LOADTEST.md) says
+so plainly.
+
+The result is a system where a completed job and its webhook can't disagree: either both happened, or neither did.
+You can try it in the [live demo](https://fieldops.tinggalpake.com) by turning on webhooks as the owner and pointing
+an endpoint at webhook.site.

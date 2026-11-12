@@ -1,0 +1,124 @@
+Saat sebuah pekerjaan ditandai selesai di FieldOps, sistem lain mungkin perlu tahu: aplikasi akuntansi, dasbor milik
+pelanggan, atau otomasi yang mengirim ucapan terima kasih. Webhook adalah cara mereka mengetahuinya. Mengirimnya
+terdengar mudah: simpan perubahan, lalu kirim pesan ke sebuah URL. Artikel ini menjelaskan mengapa FieldOps tidak
+melakukannya seperti itu, dan apa yang dilakukannya sebagai gantinya.
+
+## Masalah "simpan, lalu kirim"
+
+Request web yang memperbarui database lalu memanggil layanan lain sebenarnya menulis ke dua sistem yang tidak
+berbagi transaksi. Masing-masing urutan bisa gagal dengan caranya sendiri:
+
+- **Simpan, lalu kirim.** Commit ke database berhasil, lalu prosesnya macet, kehabisan waktu, atau di-deploy ulang
+  sebelum webhook terkirim. Pekerjaan sudah selesai, tetapi tidak ada sistem lain yang pernah tahu. Itu peristiwa yang
+  _hilang_.
+- **Kirim, lalu simpan.** Webhook terkirim, lalu database membatalkan transaksinya karena constraint atau konflik.
+  Penerima kini mengira ada pekerjaan yang selesai padahal tidak pernah. Itu peristiwa _palsu_.
+
+Mencoba ulang di dalam request tidak menyelesaikan keduanya; request hanya jadi lebih lambat sementara celahnya tetap
+terbuka. Inilah masalah dual-write, dan jawaban yang lazim adalah
+[pola transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html).
+
+## Tulis peristiwa di transaksi yang sama
+
+Alih-alih memanggil siapa pun, perubahan itu menulis satu baris yang menggambarkan peristiwanya ke tabel outbox, di
+transaksi database yang sama dengan perubahannya. Keduanya tersimpan, atau tidak sama sekali. Sebuah worker terpisah
+membaca outbox dan melakukan pengiriman dengan ritmenya sendiri, dengan percobaan ulang sebanyak yang diperlukan.
+
+FieldOps sudah memakai cara ini untuk email sejak rilis pertamanya
+([ADR 008](https://github.com/guzmanloeracode/fieldops/blob/main/docs/adr/008-transactional-outbox.md)): email
+notifikasi adalah satu baris di `email_outbox`, ditulis bersama perubahan yang memicunya. Rilis 0.5 menambahkan
+`outbox_event` untuk webhook
+([ADR 022](https://github.com/guzmanloeracode/fieldops/blob/main/docs/adr/022-webhooks-through-relay.md)).
+
+## Biarkan database yang menulis peristiwa
+
+Menulis baris outbox secara manual di setiap layanan punya celah sendiri: seseorang menambahkan cara baru untuk
+mengubah pekerjaan, misalnya fitur impor atau rute API baru, lalu lupa menulis peristiwanya. Karena itu di FieldOps,
+trigger database yang menulis baris `outbox_event`, sama seperti trigger yang menulis log audit. Sebuah peristiwa ada
+tepat ketika perubahannya ter-commit, lewat jalur mana pun: aplikasi web, API, worker, atau portal pelanggan.
+
+Trigger hanya menulis untuk organisasi yang menyalakan webhook, sehingga mematikannya hanya memakan satu pencarian
+berindeks per perubahan. Trigger tidak pernah berjalan untuk pekerjaan massal yang bukan aksi pengguna, seperti
+pengisian data demo. Dan peran database yang dipakai aplikasi web bisa membaca outbox organisasinya, tetapi tidak bisa
+menulisnya.
+
+## Jaga peristiwa tetap ramping
+
+Sebuah peristiwa menyebut apa yang terjadi dan pada data mana (`job.completed`, ID pekerjaan, nomor, status,
+pelanggan, dan jadwalnya) dan tidak banyak lagi. Penerima yang butuh data pekerjaan lengkap memintanya lewat API
+dengan kuncinya sendiri.
+
+Dengan begitu payload tetap kecil dan stabil, dan detail pribadi seperti catatan, kontak, atau harga di luar total
+tidak pernah keluar dari FieldOps kecuali diminta oleh kunci yang perannya mengizinkan.
+
+## Kirim dengan lease dan idempotency key
+
+Worker mengambil baris yang sudah jatuh tempo dengan `SELECT … FOR UPDATE SKIP LOCKED` (lihat
+[dokumentasi PostgreSQL](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)), sehingga
+beberapa worker bisa berbagi outbox tanpa mengambil baris yang sama. Baris yang diambil mendapat lease lima menit;
+kalau worker mati di tengah pengiriman, lease-nya habis dan worker lain mengambil alih baris itu.
+
+Setiap baris dikirim di luar transaksi database, dengan ID baris sebagai header `Idempotency-Key`. Ini penting karena
+worker tidak selalu bisa tahu apakah request yang kehabisan waktu sebenarnya sudah diterima. Mengirim kunci yang sama
+lagi tetap aman: layanan penerima mengenalinya dan mengembalikan jawaban yang pertama, bukan membuat peristiwa kedua.
+
+Jika pengiriman gagal, baris menunggu 30 detik, lalu dua kali lebih lama setiap kali, paling lama satu jam, dan
+ditandai gagal setelah 12 percobaan, sekitar enam jam. Baris yang terkirim disimpan tujuh hari dan yang gagal tiga
+puluh hari, sehingga log pengiriman selalu bisa menyebutkan setiap peristiwanya.
+
+## Serahkan pengiriman ke Relay
+
+Mengeluarkan peristiwa dari FieldOps dengan andal baru separuh cerita; separuh lainnya adalah mengantarkannya ke
+endpoint pelanggan, yang mungkin lambat, mati, atau salah konfigurasi. Bagian itu berjalan di
+[Relay](https://github.com/guzmanloeracode/relay), layanan pengiriman peristiwa yang ditulis dengan Go dan menjadi
+tujuan FieldOps mengirim peristiwanya. Relay:
+
+- menandatangani setiap pengiriman dengan header [Standard Webhooks](https://www.standardwebhooks.com/)
+  (`webhook-id`, `webhook-timestamp`, dan `webhook-signature`), sehingga penerima bisa memverifikasinya dengan library
+  yang sudah ada, dan merotasi secret dengan masa tumpang tindih 24 jam;
+- mencoba ulang pengiriman yang gagal hingga delapan kali dalam sekitar 23 jam, dengan jeda yang makin panjang dan
+  diacak, serta menghormati `Retry-After`;
+- memindahkan pengiriman yang kehabisan percobaan ke dead-letter queue, dari situ bisa dikirim ulang secara manual;
+- mematikan endpoint setelah gagal selama sehari, atau seketika saat endpoint menjawab `410 Gone`;
+- menolak alamat jaringan privat dan khusus saat endpoint disimpan dan lagi di setiap koneksi.
+
+<Shot
+  name="webhooks"
+  alt="Pengaturan webhook di FieldOps dengan daftar endpoint, peristiwa yang diikuti, dan log pengiriman"
+/>
+
+## Yang perlu dilakukan penerima
+
+Setiap pengiriman bisa tiba lebih dari sekali; itulah harga dari tidak pernah kehilangan satu pun. Penerima yang baik:
+
+1. memverifikasi tanda tangan dan menolak timestamp yang terlalu lama;
+2. mencatat `webhook-id` dan mengabaikan yang sudah pernah diproses;
+3. menjawab dengan status 2xx secepatnya dan mengerjakan bagian yang lambat sesudahnya;
+4. mengambil data lengkap dari API jika butuh lebih dari isi peristiwa.
+
+Dalam kode, intinya pendek:
+
+```ts
+const event = webhook.verify(rawBody, headers); // gagal jika tanda tangan salah atau timestamp terlalu lama
+if (await seen(event.id)) return new Response(null, { status: 204 });
+await queue.push(event); // proses nanti; jawab sekarang
+await remember(event.id);
+return new Response(null, { status: 204 });
+```
+
+## Konsekuensinya
+
+Tidak ada yang gratis di sini. FieldOps bergantung pada Relay untuk pengaturan webhook dan log pengirimannya; saat
+Relay tidak bisa dihubungi, halaman pengaturan memberitahukannya dan peristiwa menunggu di outbox sampai Relay
+kembali. Peristiwa dari sebelum organisasi menyalakan webhook tidak pernah dikirim. Dan pengiriman at-least-once
+memindahkan tugas menyaring duplikat ke penerima.
+
+Kami juga memublikasikan hasil pengukuran, termasuk yang belum tercapai. Relay diuji beban pada 500 peristiwa per
+detik di dua inti CPU server bersama, dan setiap peristiwa terkirim tepat satu kali tanpa ada yang tersisa di
+antrean. Target latensi ekornya belum tercapai di server bersama itu, dan
+[laporan uji bebannya](https://github.com/guzmanloeracode/relay/blob/main/docs/LOADTEST.md) menyebutkannya terus
+terang.
+
+Hasilnya adalah sistem tempat pekerjaan yang selesai dan webhook-nya tidak mungkin berselisih: keduanya terjadi, atau
+tidak sama sekali. Anda bisa mencobanya di [demo langsung](https://fieldops.tinggalpake.com): masuk sebagai pemilik,
+nyalakan webhook, lalu arahkan endpoint ke webhook.site.
