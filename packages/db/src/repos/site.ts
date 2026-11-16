@@ -194,6 +194,21 @@ export async function purgeSiteData(
 }
 
 /**
+ * Deletes the site's rate-limit windows (`site-…:hour:<hash>`, `site-…:day:<hash>`) as soon as they end, so a hashed
+ * visitor address is kept no longer than its window: at most an hour or a day (ADR 025). The worker runs it every
+ * minute; other rate-limit rows keep the daily clean-up.
+ */
+export async function purgeSiteRateLimits(db: Executor, now = new Date()): Promise<number> {
+  const hourAgo = new Date(now.getTime() - 3_600_000).toISOString();
+  const dayAgo = new Date(now.getTime() - 86_400_000).toISOString();
+  const res = await db.execute(sql`
+    delete from rate_limit
+    where (key like 'site-%:hour:%' and window_start <= ${hourAgo}::timestamptz)
+       or (key like 'site-%:day:%' and window_start <= ${dayAgo}::timestamptz)`);
+  return res.rowCount ?? 0;
+}
+
+/**
  * One fixed-window rate limit on the shared rate_limit table (PLT-04): counts this request and says whether it is
  * within `limit`, with the time the window resets for Retry-After.
  */

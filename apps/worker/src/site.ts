@@ -1,6 +1,7 @@
 import {
   markSiteInquiriesNotified,
   purgeSiteData,
+  purgeSiteRateLimits,
   unnotifiedSiteInquiries,
   type Database,
 } from "@fieldops/db";
@@ -53,6 +54,15 @@ export async function notifyOperator(db: Database, now = new Date()): Promise<nu
     }
   }
   return sent;
+}
+
+/**
+ * The site's minute job: forget hashed visitor addresses whose rate-limit window has ended (kept at most a day),
+ * then email the operator about new messages.
+ */
+export async function siteMinute(db: Database, now = new Date()): Promise<number> {
+  await purgeSiteRateLimits(db, now);
+  return notifyOperator(db, now);
 }
 
 /** Retention: inquiries 12 months, page views 13 months. Runs with the nightly maintenance job. */

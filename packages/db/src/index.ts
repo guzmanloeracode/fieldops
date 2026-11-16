@@ -27,6 +27,7 @@ export {
   listSiteInquiries,
   markSiteInquiriesNotified,
   purgeSiteData,
+  purgeSiteRateLimits,
   recordSitePageview,
   setSiteInquiryStatus,
   sitePageviewStats,

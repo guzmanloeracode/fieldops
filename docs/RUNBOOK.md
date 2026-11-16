@@ -67,7 +67,8 @@ outside the demo reset.
   (`RESEND_API_KEY` with a verified sending domain, or `SMTP_URL`), then restart `worker`. Notices go out within a
   minute for messages of the last 7 days; replying answers the visitor (Reply-To).
 - **Limits:** `SITE_INQUIRY_HOURLY_LIMIT` (5), `SITE_INQUIRY_DAILY_LIMIT` (20) and `SITE_HIT_HOURLY_LIMIT` (120) per
-  visitor in the web env; 0 turns one off.
+  visitor in the web env; 0 turns one off. The visitor is a salted hash of the IP address in `rate_limit`, deleted by
+  the worker within a minute of its window ending (at most a day).
 - **Export messages:**
 
 ```bash

@@ -33,10 +33,14 @@ async function operatorPage(query = "?status=all"): Promise<string> {
 }
 
 async function fillContact(page: Page, values: { name: string; email: string; message?: string }) {
-  await page.getByLabel("Name").fill(values.name);
-  await page.getByLabel("Work email").fill(values.email);
-  if (values.message !== undefined) await page.getByLabel("Message").fill(values.message);
+  await page.getByRole("textbox", { name: /^Name/ }).fill(values.name);
+  await page.getByRole("textbox", { name: /^Work email/ }).fill(values.email);
+  if (values.message !== undefined)
+    await page.getByRole("textbox", { name: /^Message/ }).fill(values.message);
 }
+
+/** The form's error summary (Next.js's route announcer is an alert too). */
+const errorSummary = (page: Page) => page.getByRole("alert", { name: /problem|perlu diperbaiki/ });
 
 test.describe("contact form", () => {
   test.beforeEach(async ({ page }) => {
@@ -48,13 +52,15 @@ test.describe("contact form", () => {
   test("shows each problem next to its field, then sends", async ({ page }) => {
     await page.goto("/contact");
     await page.getByRole("button", { name: "Send message" }).click();
-    const summary = page.getByRole("alert");
+    const summary = errorSummary(page);
     await expect(summary).toBeFocused();
     await expect(summary).toContainText("Enter your name");
     await expect(summary).toContainText("Enter your email address");
     await expect(summary).toContainText("Write a short message");
-    await expect(page.getByLabel("Name")).toHaveAttribute("aria-invalid", "true");
-    await expect(page.getByLabel("Work email")).toHaveAccessibleDescription(/Enter your email address/);
+    await expect(page.getByRole("textbox", { name: /^Name/ })).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByRole("textbox", { name: /^Work email/ })).toHaveAccessibleDescription(
+      /Enter your email address/,
+    );
 
     const email = uniqueEmail("contact");
     await fillContact(page, {
@@ -63,10 +69,10 @@ test.describe("contact form", () => {
       message: "Can FieldOps run on a 2 GB server?",
     });
     await page.getByRole("button", { name: "Send message" }).click();
-    await expect(page.getByRole("alert")).toContainText("Enter an email address like name@company.com");
+    await expect(errorSummary(page)).toContainText("Enter an email address like name@company.com");
 
-    await page.getByLabel("Work email").fill(email);
-    await page.getByLabel("Company").fill("Sejuk Teknik");
+    await page.getByRole("textbox", { name: /^Work email/ }).fill(email);
+    await page.getByRole("textbox", { name: /^Company/ }).fill("Sejuk Teknik");
     await page.getByLabel("Team size").selectOption("6-15");
     await page.getByLabel("Topic").selectOption("self_hosting");
     await page.clock.fastForward(5000);
@@ -84,8 +90,8 @@ test.describe("contact form", () => {
   test("books a demo in Indonesian with a focus area and no message", async ({ page }) => {
     await page.goto("/id/demo");
     const email = uniqueEmail("demo");
-    await page.getByLabel("Nama").fill("Budi Santoso");
-    await page.getByLabel("Email kantor").fill(email);
+    await page.getByRole("textbox", { name: /^Nama/ }).fill("Budi Santoso");
+    await page.getByRole("textbox", { name: /^Email kantor/ }).fill(email);
     await page.getByLabel("Apa yang perlu kami tekankan?").selectOption("dispatch");
     await page.clock.fastForward(5000);
     await page.getByRole("button", { name: "Minta demo" }).click();
@@ -111,7 +117,7 @@ test.describe("contact form", () => {
       for (const path of ["/contact", "/id/demo"]) {
         await page.goto(path);
         await page.getByRole("button", { name: /Send message|Minta demo/ }).click();
-        await expect(page.getByRole("alert")).toBeVisible();
+        await expect(errorSummary(page)).toBeVisible();
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
           .analyze();

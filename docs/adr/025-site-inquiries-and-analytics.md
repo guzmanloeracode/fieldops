@@ -17,12 +17,13 @@ truncating every table it seeds and deleting every account, there is no sending 
   aren't in the demo reset's `wipeAll`.
 - **Form.** One zod schema in `@fieldops/shared` (`parseSiteInquiry`) returns one error code per field; the site
   mirrors the limits without zod (a test keeps them equal). The enhanced form posts JSON and gets `201`, `400`
-  with codes, or `429` with `Retry-After`; without JavaScript the browser posts the form and gets a small HTML page
-  in the visitor's language. Bots are filtered by a honeypot (answered like a success, nothing stored), by the
-  time the form was open as measured in the browser (under 3 s is refused; a no-JavaScript post has no timing), and
-  by per-visitor limits of 5 an hour and 20 a day (`SITE_INQUIRY_*_LIMIT`). The visitor key is the IP address
-  hashed with the server secret, in the existing `rate_limit` table. Logs carry the inquiry id and kind, never the
-  message or the address.
+  with codes, or `429` with `Retry-After`; without JavaScript the browser posts the form and gets a small HTML
+  page in the visitor's language. Bots are filtered by a honeypot (answered like a success, nothing stored), by
+  the time the form was open as measured in the browser (under 3 s is refused; a no-JavaScript post has no
+  timing), and by per-visitor limits of 5 an hour and 20 a day (`SITE_INQUIRY_*_LIMIT`). The visitor key is the IP
+  address hashed with the server secret, in the existing `rate_limit` table; the worker deletes a site window's
+  row within a minute of the window ending, so a hashed address is kept at most a day (an hour for the hourly
+  windows). Logs carry the inquiry id and kind, never the message or the address.
 - **Delivery.** Messages are stored first. The worker emails the operator (`OPERATOR_EMAIL`, in
   `OPERATOR_LOCALE`) once a minute about new messages from the last 7 days, with Reply-To set to the visitor, only
   when Resend or SMTP is configured. The notice goes straight to the transport, never through `email_outbox`,

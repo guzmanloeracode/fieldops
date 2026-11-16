@@ -12,7 +12,7 @@ import { scheduleOps } from "./ops";
 import { runSlaMonitor } from "./sla";
 import { runBillingPasses } from "./billing";
 import { BATCH, publishPending, relay } from "./webhooks";
-import { notifyOperator, purgeSite } from "./site";
+import { purgeSite, siteMinute } from "./site";
 
 const command = process.argv[2] ?? "run";
 
@@ -71,11 +71,12 @@ async function run() {
     log.info("maintenance done");
   });
 
-  // FieldOps Site (SITE-06): email the operator about new contact and demo messages, once a minute.
+  // FieldOps Site (SITE-06, ADR 025), once a minute: forget hashed visitor addresses whose rate-limit window ended,
+  // and email the operator about new contact and demo messages.
   await boss.createQueue("site-inquiries");
   await boss.schedule("site-inquiries", "* * * * *", {}, { tz: "UTC" });
   await boss.work("site-inquiries", async () => {
-    const n = await notifyOperator(db);
+    const n = await siteMinute(db);
     if (n) log.info({ n }, "operator notified of site inquiries");
   });
 

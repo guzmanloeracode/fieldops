@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   allowSiteRequest,
@@ -8,6 +8,7 @@ import {
   listSiteInquiries,
   markSiteInquiriesNotified,
   purgeSiteData,
+  purgeSiteRateLimits,
   recordSitePageview,
   setSiteInquiryStatus,
   sitePageviewStats,
@@ -155,5 +156,26 @@ describe("site page views (SITE-10)", () => {
     expect(results).toEqual([true, true, true, true, true, false]);
     const { resetAt } = await allowSiteRequest(t.app, "site-inquiry:ip:abc", 5, 3600, NOW);
     expect(resetAt.toISOString()).toBe("2026-11-12T11:00:00.000Z");
+  });
+
+  it("forgets a hashed visitor as soon as the window ends", async () => {
+    const at = new Date("2026-11-12T10:20:00Z");
+    await allowSiteRequest(t.owner, "site-inquiry:hour:h1", 5, 3600, at);
+    await allowSiteRequest(t.owner, "site-inquiry:day:h1", 20, 86_400, at);
+    await allowSiteRequest(t.owner, "portal-link:ip:1.2.3.4", 20, 3600, at);
+    const keys = async () =>
+      (
+        await t.owner.execute(
+          sql`select key from rate_limit where key like '%h1' or key like 'portal-link%' order by key`,
+        )
+      ).rows.map((r) => (r as { key: string }).key);
+    // Inside both windows nothing goes.
+    await purgeSiteRateLimits(t.owner, new Date("2026-11-12T10:59:00Z"));
+    expect(await keys()).toEqual(["portal-link:ip:1.2.3.4", "site-inquiry:day:h1", "site-inquiry:hour:h1"]);
+    // The hour window (10:00–11:00) has ended; the day window (from 00:00) hasn't; other limits aren't touched.
+    await purgeSiteRateLimits(t.owner, new Date("2026-11-12T11:00:00Z"));
+    expect(await keys()).toEqual(["portal-link:ip:1.2.3.4", "site-inquiry:day:h1"]);
+    await purgeSiteRateLimits(t.owner, new Date("2026-11-13T00:00:00Z"));
+    expect(await keys()).toEqual(["portal-link:ip:1.2.3.4"]);
   });
 });

@@ -2,8 +2,9 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { allowSiteRequest } from "@fieldops/db";
 import type { SiteFieldError, SiteFormKind, SiteInquiryField, SiteLocale } from "@fieldops/shared";
-import { getTranslations } from "next-intl/server";
 import { env } from "@/env";
+import siteEn from "../../messages/en/site.json";
+import siteId from "../../messages/id/site.json";
 import { db } from "./db";
 
 // FieldOps Site endpoints (SITE-06, SITE-10, ADR 025). The site's nginx forwards /api/contact and /api/hit here.
@@ -60,7 +61,12 @@ export async function formReplyPage(
   formKind: SiteFormKind,
   locale: SiteLocale,
 ): Promise<Response> {
-  const t = await getTranslations({ locale, namespace: "site.reply" });
+  // In the language the visitor read the form in, not the web app's (the request config follows the app's cookie).
+  const copy = (locale === "id" ? siteId : siteEn).reply;
+  const t = (key: string): string => {
+    const value = key.split(".").reduce<unknown>((node, k) => (node as Record<string, unknown>)?.[k], copy);
+    return typeof value === "string" ? value : key;
+  };
   const back = formPath(formKind, locale);
   let title: string;
   let body: string;
