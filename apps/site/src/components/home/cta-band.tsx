@@ -1,10 +1,14 @@
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/layout";
 import type { Locale } from "@/i18n/locales";
 import { href } from "@/lib/routes";
 import { appUrl } from "@/lib/site";
+
+// Buttons on the primary-colored band: the shared variants assume a page background, so these set their own colors.
+const BUTTON =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-lg px-6 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground [&_svg]:size-4";
 
 export async function HomeCta({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "home.cta" });
@@ -23,23 +27,20 @@ export async function HomeCta({ locale }: { locale: Locale }) {
           >
             {t("title")}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg opacity-90">{t("lead")}</p>
+          <p className="mx-auto mt-4 max-w-2xl text-lg">{t("lead")}</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <LinkButton
+            <a
               href={appUrl("/")}
-              size="lg"
-              className="bg-background text-foreground hover:bg-background/90"
+              className={`${BUTTON} bg-background text-foreground hover:bg-background/90 shadow-sm`}
             >
               {c("cta.liveDemo")} <ArrowRight aria-hidden />
-            </LinkButton>
-            <LinkButton
+            </a>
+            <Link
               href={href(locale, "demo")}
-              size="lg"
-              variant="ghost"
-              className="border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground border"
+              className={`${BUTTON} border-primary-foreground/60 hover:bg-primary-foreground/10 border`}
             >
               {c("cta.bookDemo")}
-            </LinkButton>
+            </Link>
           </div>
         </div>
       </Container>

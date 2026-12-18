@@ -25,7 +25,7 @@ export async function Proof({ locale }: { locale: Locale }) {
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="border-border bg-card flex flex-col-reverse gap-2 rounded-2xl border p-5 sm:p-7"
+                className="border-border bg-card flex flex-col-reverse justify-end gap-2 rounded-2xl border p-5 sm:p-7"
               >
                 <dt className="text-muted-foreground text-sm sm:text-base">{s.label}</dt>
                 <dd className="text-4xl font-semibold tracking-tight tabular-nums sm:text-5xl">

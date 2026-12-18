@@ -6,7 +6,8 @@ import { APP_URL, GITHUB_URL } from "../src/lib/site";
 // Home (SITE-01, SITE-02): both languages, the hero's calls to action, the animated board and its reduced-motion
 // still frame, real counts, structured data and accessibility in both themes.
 
-const GSAP_MARKERS = ["GreenSock", "ScrollTrigger", "_gsap"];
+// Strings only GSAP's own chunks contain (our wrappers mention ScrollTrigger as a property name).
+const GSAP_MARKERS = ["GreenSock", "_gsap"];
 
 async function jsBodies(page: Page): Promise<string[]> {
   const bodies: string[] = [];

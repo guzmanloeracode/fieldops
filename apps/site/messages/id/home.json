@@ -7,14 +7,14 @@
     "badge": "Versi {version}",
     "badgeLink": "Lihat yang baru",
     "title": "Software layanan lapangan yang menjaga setiap pekerjaan tetap terkendali",
-    "lead": "Jadwalkan dan tugaskan pekerjaan, beri teknisi semua yang mereka butuhkan di ponsel, jaga waktu respons sesuai SLA, dan pastikan invoice terbayar, dalam satu aplikasi open source.",
+    "lead": "Jadwalkan dan tugaskan pekerjaan, beri teknisi semua yang mereka butuhkan di ponsel, jaga waktu respons sesuai SLA, dan pastikan faktur terbayar, dalam satu aplikasi open source.",
     "github": "Lihat di GitHub",
     "points": {
       "mit": "Open source, lisensi MIT",
       "compose": "Host sendiri dengan Docker Compose",
       "languages": "Bahasa Inggris dan Bahasa Indonesia"
     },
-    "demoHint": "Demo langsung memasukkan Anda dengan akun contoh dalam satu klik. Tanpa daftar, datanya fiktif."
+    "demoHint": "Masuk ke demo langsung dengan akun contoh dalam satu klik. Tanpa daftar, semua datanya fiktif."
   },
   "board": {
     "summary": "Contoh animasi papan jadwal FieldOps: jalur empat teknisi untuk hari ini dan antrean pekerjaan yang belum dijadwalkan. Pekerjaan mendesak diseret ke sebuah jalur, FieldOps menandai bentrok jadwal, pekerjaan itu dipindah ke teknisi yang kosong, dan status pekerjaan lain bergerak dari dalam perjalanan sampai selesai.",
@@ -35,11 +35,11 @@
     "dueIn": "Tenggat",
     "minutes": "mnt",
     "assigned": "Ditugaskan kepada Rizky Ramadhan",
-    "onTrack": "Sesuai target",
+    "onTrack": "Aman",
     "status": {
       "scheduled": "Terjadwal",
       "enRoute": "Dalam perjalanan",
-      "inProgress": "Dikerjakan",
+      "inProgress": "Sedang dikerjakan",
       "completed": "Selesai"
     },
     "priority": {
@@ -132,7 +132,7 @@
     "steps": {
       "request": {
         "title": "Permintaan",
-        "body": "Pelanggan meminta layanan lewat portalnya, atau Anda menerima telepon. AI dapat menyusun draf pekerjaan, lengkap dengan jenis layanan, estimasi, dan checklist, untuk ditinjau orang.",
+        "body": "Pelanggan meminta layanan lewat portalnya, atau Anda menerima telepon. AI dapat menyusun draf pekerjaan, lengkap dengan jenis layanan, estimasi, dan daftar periksa, untuk ditinjau orang.",
         "alt": "Portal pelanggan berisi permintaan layanan yang terbuka dan yang sudah lewat"
       },
       "schedule": {
@@ -147,18 +147,18 @@
       },
       "complete": {
         "title": "Selesai",
-        "body": "Checklist, foto, catatan, suku cadang, dan tanda tangan pelanggan tercatat di pekerjaan, lalu draf laporan servis disusun dari semuanya.",
-        "alt": "Checklist pekerjaan di ponsel dengan item wajib yang ditandai"
+        "body": "Daftar periksa, foto, catatan, suku cadang, dan tanda tangan pelanggan tercatat di pekerjaan, lalu draf laporan servis disusun dari semuanya.",
+        "alt": "Daftar periksa pekerjaan di ponsel dengan item wajib yang ditandai"
       },
       "invoice": {
-        "title": "Invoice",
-        "body": "Ubah pekerjaan yang selesai menjadi invoice dengan harga katalog, pajak, dan PDF bermerek Anda.",
-        "alt": "Invoice dengan rincian item, pajak, pembayaran, dan sisa tagihan"
+        "title": "Faktur",
+        "body": "Ubah pekerjaan yang selesai menjadi faktur dengan harga katalog, pajak, dan PDF bermerek Anda.",
+        "alt": "Faktur dengan baris tagihan, pajak, pembayaran, dan sisa tagihan"
       },
       "paid": {
         "title": "Terima pembayaran",
-        "body": "Pelanggan membayar online dari portalnya atau lewat tautan pembayaran, dan pengingat terus dikirim sampai invoice lunas.",
-        "alt": "Invoice di portal pelanggan dengan tombol Bayar sekarang"
+        "body": "Pelanggan membayar online dari portalnya atau lewat tautan pembayaran, dan pengingat terus dikirim sampai faktur lunas.",
+        "alt": "Faktur di portal pelanggan dengan tombol Bayar sekarang"
       }
     }
   },
@@ -173,21 +173,21 @@
       },
       "mobile": {
         "title": "Ruang kerja teknisi",
-        "body": "Jadwal saya, rute, checklist, foto, tanda tangan, dan pencatatan waktu di browser ponsel."
+        "body": "Jadwal saya, rute, daftar periksa, foto, tanda tangan, dan pencatatan waktu di browser ponsel."
       },
       "ai": {
         "title": "AI membantu, manusia memutuskan",
         "body": "Menyusun draf pekerjaan dari permintaan, menjawab pertanyaan operasional, dan menulis laporan servis."
       },
       "payments": {
-        "title": "Penawaran, invoice, dan pembayaran",
-        "body": "Penawaran disetujui online, invoice dari pekerjaan selesai, pengingat, dan pembayaran kartu."
+        "title": "Penawaran, faktur, dan pembayaran",
+        "body": "Penawaran disetujui online, faktur dari pekerjaan selesai, pengingat, dan pembayaran kartu."
       }
     },
     "more": "Juga tersedia",
     "extras": {
-      "sla": "SLA respons dan penyelesaian dengan peringatan risiko",
-      "portal": "Portal pelanggan untuk permintaan, penawaran, dan invoice",
+      "sla": "SLA respons dan penyelesaian dengan peringatan saat berisiko",
+      "portal": "Portal pelanggan untuk permintaan, penawaran, dan faktur",
       "plans": "Rencana perawatan yang terjadwal sendiri",
       "audit": "Log audit untuk setiap perubahan",
       "api": "REST API, webhook bertanda tangan, dan server MCP",
@@ -216,7 +216,7 @@
       },
       "cleaning": {
         "title": "Perusahaan jasa kebersihan",
-        "body": "Kunjungan rutin, checklist dengan bukti foto, dan kru yang tahu tujuan berikutnya."
+        "body": "Kunjungan rutin, daftar periksa dengan bukti foto, dan kru yang tahu tujuan berikutnya."
       },
       "property": {
         "title": "Perawatan properti",
@@ -241,7 +241,7 @@
       },
       "api": {
         "title": "OpenAPI 3.1",
-        "body": "Pekerjaan, pelanggan, penawaran, invoice, dan lainnya punya endpoint REST, dengan referensi interaktif."
+        "body": "Pekerjaan, pelanggan, penawaran, faktur, dan lainnya punya endpoint REST, dengan referensi interaktif."
       },
       "webhooks": {
         "title": "Webhook bertanda tangan",

@@ -16,15 +16,17 @@ const ITEMS = [
 export async function OpenSource({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "home.openSource" });
   // The production setup from infra/ (the live demo runs on it); the runbook covers TLS, backups and updates.
-  const lines: { text: string; comment?: boolean }[] = [
-    { text: t("comment"), comment: true },
+  const lines: { text: string; kind?: "comment" | "more" }[] = [
+    { text: t("comment"), kind: "comment" },
     { text: `git clone ${GITHUB_URL}` },
     { text: "cd fieldops" },
-    { text: "docker build -f infra/docker/web.Dockerfile -t fieldops-web ." },
-    { text: "docker build -f infra/docker/worker.Dockerfile -t fieldops-worker ." },
-    { text: t("envComment"), comment: true },
+    { text: "docker build -t fieldops-web \\" },
+    { text: "  -f infra/docker/web.Dockerfile .", kind: "more" },
+    { text: "docker build -t fieldops-worker \\" },
+    { text: "  -f infra/docker/worker.Dockerfile .", kind: "more" },
+    { text: t("envComment"), kind: "comment" },
     { text: "docker compose --env-file /etc/fieldops/fieldops.env \\" },
-    { text: "  -f infra/compose/compose.yml up -d web worker" },
+    { text: "  -f infra/compose/compose.yml up -d web worker", kind: "more" },
   ];
   const link = "text-primary inline-flex items-center gap-1.5 font-medium hover:underline";
   return (
@@ -67,12 +69,13 @@ export async function OpenSource({ locale }: { locale: Locale }) {
           <pre
             tabIndex={0}
             aria-label={t("codeLabel")}
-            className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed focus-visible:outline-offset-[-4px]"
+            className="overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed focus-visible:outline-offset-[-4px]"
           >
             <code>
               {lines.map((l, i) => (
-                <span key={i} className={l.comment ? "block text-slate-400" : "block"}>
-                  {l.comment ? null : <span className="text-sky-300 select-none">$ </span>}
+                <span key={i} className={l.kind === "comment" ? "block text-slate-400" : "block"}>
+                  {l.kind ? null : <span className="text-sky-300 select-none">$ </span>}
+                  {l.kind === "more" ? <span className="select-none">{"  "}</span> : null}
                   {l.text}
                 </span>
               ))}

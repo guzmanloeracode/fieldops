@@ -80,7 +80,7 @@ export async function Board({ locale }: { locale: Locale }) {
         )}
         style={{ left: p.left, width: p.width }}
       >
-        <div className="flex items-center justify-between gap-[0.4em]">
+        <div className="hidden items-center justify-between gap-[0.4em] @lg:flex">
           <span className="text-muted-foreground truncate font-mono text-[0.8em]">{job.number}</span>
           {active ? (
             <Stack className="hidden @lg:grid">
@@ -121,7 +121,7 @@ export async function Board({ locale }: { locale: Locale }) {
       <div
         aria-hidden
         data-board
-        className="border-border bg-card text-foreground relative flex aspect-[4/3.4] flex-col overflow-hidden rounded-2xl border text-[clamp(8px,1.55cqw,13px)] leading-snug shadow-2xl shadow-sky-950/10 select-none sm:aspect-[16/10] lg:aspect-[16/8.4] dark:shadow-black/40"
+        className="border-border bg-card text-foreground relative flex aspect-[4/3.4] flex-col overflow-hidden rounded-2xl border text-[length:clamp(9px,1.55cqw,13px)] leading-snug shadow-2xl shadow-sky-950/10 select-none sm:aspect-[16/10] lg:aspect-[16/8.4] dark:shadow-black/40"
       >
         {/* Window bar */}
         <div className="border-border bg-muted/50 flex items-center gap-[0.8em] border-b px-[1em] py-[0.6em]">
