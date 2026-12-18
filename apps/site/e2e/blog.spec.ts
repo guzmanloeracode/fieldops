@@ -124,10 +124,10 @@ for (const { locale, prefix } of LOCALES) {
   test(`changelog shows every release with anchors (${locale})`, async ({ page }) => {
     await page.goto(`${prefix}/changelog`);
     const latest = releases[0]!;
-    const first = page.locator("main ol > li").first();
+    const first = page.locator("#releases > li").first();
     await expect(first).toHaveId(`v${latest.version.replace(/\./g, "-")}`);
     await expect(first.getByRole("heading", { level: 2 })).toContainText(latest.version);
-    await expect(page.locator("main ol > li")).toHaveCount(releases.length);
+    await expect(page.locator("#releases > li")).toHaveCount(releases.length);
     const nav = page.getByRole("navigation", { name: locale === "id" ? "Versi" : "Versions" });
     const oldest = releases.at(-1)!;
     await nav.getByRole("link", { name: oldest.version, exact: true }).click();
@@ -147,19 +147,21 @@ for (const { locale, prefix } of LOCALES) {
   });
 }
 
+const AXE_PAGES = [
+  "/blog",
+  `/blog/${posts[0]!.slug}`,
+  `/id/blog/${posts[2]!.slug}`,
+  "/changelog",
+  "/id/changelog",
+];
+
 for (const scheme of ["light", "dark"] as const) {
-  test(`blog and changelog pass axe (${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme });
-    for (const path of [
-      "/blog",
-      `/blog/${posts[0]!.slug}`,
-      `/id/blog/${posts[2]!.slug}`,
-      "/changelog",
-      "/id/changelog",
-    ]) {
+  for (const path of AXE_PAGES) {
+    test(`${path} passes axe (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
       await page.goto(path);
       await expect(page.locator("html")).toHaveClass(scheme === "dark" ? /dark/ : /^(?!.*dark)/);
       await axe(page);
-    }
-  });
+    });
+  }
 }

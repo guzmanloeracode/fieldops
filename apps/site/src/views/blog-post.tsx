@@ -8,7 +8,7 @@ import { PostMeta } from "@/components/blog/post-meta";
 import { mdxComponents } from "@/components/mdx";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/shell/breadcrumbs";
-import { Container, Eyebrow } from "@/components/ui/layout";
+import { Eyebrow } from "@/components/ui/layout";
 import { localePath, type Locale } from "@/i18n/locales";
 import { BLOG_AUTHOR, neighbors, postBySlug, posts } from "@/lib/blog";
 import { absoluteUrl, ogImagePath, pageMetadata } from "@/lib/seo";
@@ -55,7 +55,7 @@ export default async function BlogPostView({ locale, slug }: { locale: Locale; s
         href={localePath(locale, "/blog/rss.xml")}
       />
       <header className="border-border/60 from-accent/40 border-b bg-gradient-to-b to-transparent">
-        <Container className="max-w-3xl space-y-6 pt-10 pb-12 sm:pt-14 sm:pb-16">
+        <div className="mx-auto w-full max-w-3xl space-y-6 px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16">
           <Breadcrumbs locale={locale} page="blog" current={{ label: post.title[locale], path }} />
           <div className="space-y-5">
             <Eyebrow>{t("index.eyebrow")}</Eyebrow>
@@ -68,9 +68,9 @@ export default async function BlogPostView({ locale, slug }: { locale: Locale; s
               readingTime={t("post.readingTime", { minutes: post.readingMinutes[locale] })}
             />
           </div>
-        </Container>
+        </div>
       </header>
-      <Container className="max-w-3xl pt-6 pb-16 sm:pb-24">
+      <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-16 sm:px-6 sm:pb-24">
         <div className="text-[1.0625rem]">
           <Body components={mdxComponents} />
         </div>
@@ -118,7 +118,7 @@ export default async function BlogPostView({ locale, slug }: { locale: Locale; s
             book: t("post.cta.book"),
           }}
         />
-      </Container>
+      </div>
       <JsonLd
         data={{
           "@context": "https://schema.org",

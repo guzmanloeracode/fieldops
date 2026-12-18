@@ -61,7 +61,7 @@ export default async function ChangelogView({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </nav>
-        <ol className="space-y-16">
+        <ol id="releases" className="space-y-16">
           {releases.map((r, i) => (
             <li key={r.version} id={releaseAnchor(r.version)} className="scroll-mt-24">
               <section aria-labelledby={`${releaseAnchor(r.version)}-title`} lang="en">

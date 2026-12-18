@@ -104,8 +104,12 @@ export const mdxComponents: MDXComponents = {
       {children}
     </code>
   ),
+  // Focusable so a code block that scrolls sideways can be scrolled with the keyboard (WCAG 2.1.1).
   pre: ({ children }) => (
-    <pre className="border-border bg-muted/60 text-foreground mt-6 overflow-x-auto rounded-xl border p-4 text-sm leading-6 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[1em]">
+    <pre
+      tabIndex={0}
+      className="border-border bg-muted/60 text-foreground mt-6 overflow-x-auto rounded-xl border p-4 text-sm leading-6 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[1em]"
+    >
       {Children.toArray(children)}
     </pre>
   ),
