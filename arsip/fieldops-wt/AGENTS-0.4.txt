@@ -1,0 +1,10 @@
+phase1 agents (SendMessage ids):
+billing    a606e6d3f3dbbf60b  /root/fieldops-wt/billing    feat/04-billing    port 3101
+documents  a2eb640ef678b6e6c  /root/fieldops-wt/documents  feat/04-documents  port 3102
+assistant  aebb52d852f01d8f9  /root/fieldops-wt/assistant  feat/04-assistant  port 3103
+ops        a6c192463f2c8572d  /root/fieldops-wt/ops        feat/04-ops        port 3104
+i18n       ad88c34e2f104d093  /root/fieldops-wt/i18n       feat/04-i18n       port 3105
+foundation 298e4f2 on release/0.4 (main checkout /root/fieldops)
+phase2: pay (Stripe/simulated + POR-04 quotes/invoices) after billing merges; i18n translates new namespaces after merges.
+pay        ab3cce4ed94480472  /root/fieldops-wt/pay        feat/04-pay        port 3106 (phase 2, from 7b3b241)
+docs       a430d230a8a1097ec  /root/fieldops-wt/docs       feat/04-docs       (PRD 1.8 notes, ADR 017-019, CHANGELOG, README; awaits pay+i18n details)
